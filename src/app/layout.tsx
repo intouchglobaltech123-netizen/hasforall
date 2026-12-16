@@ -3,6 +3,7 @@ import "@fontsource-variable/mona-sans";
 import "./globals.css";
 import { LayoutController } from "@/controllers/layout.controller";
 import { site } from "@/models/site.model";
+import { LoadingScreen } from "@/views/components/LoadingScreen";
 import { SiteFooter } from "@/views/components/SiteFooter";
 import { SiteHeader } from "@/views/components/SiteHeader";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
+        <LoadingScreen />
         <SiteHeader {...LayoutController.index()} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

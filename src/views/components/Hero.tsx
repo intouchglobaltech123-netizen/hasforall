@@ -34,12 +34,12 @@ export function Hero({ courseCount }: { courseCount: number }) {
             </Headline>
             <p className="mt-4 max-w-[42ch] text-lg leading-snug max-[22.5rem]:mt-2.5 max-[22.5rem]:text-base sm:text-xl lg:hidden">{summary}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 max-xs:flex-nowrap wide:mt-6">
-            <p className="mr-auto hidden max-w-[42ch] text-xl leading-snug lg:block">{summary}</p>
-            <ButtonLink href="/courses" variant="light" className="max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
+          <div className="flex flex-wrap items-center gap-3 max-xs:flex-nowrap lg:flex-nowrap wide:mt-6">
+            <p className="mr-auto hidden min-w-0 hyphens-none max-w-[42ch] text-xl leading-snug lg:block">{summary}</p>
+            <ButtonLink href="/courses" variant="light" className="lg:shrink-0 lg:whitespace-nowrap max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
               Browse courses
             </ButtonLink>
-            <ButtonLink href="#year" variant="ink" className="max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
+            <ButtonLink href="#year" variant="ink" className="lg:shrink-0 lg:whitespace-nowrap max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
               2026 programme
             </ButtonLink>
           </div>

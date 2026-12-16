@@ -34,6 +34,7 @@ To add a page: model (if it needs data), controller method, view in `src/views/p
   - `public/topics`: one picture for each subject. `public/scenes`: bundles, products and About.
 - Every course is a book. Cover colour and pattern come from its topic (`topic.model.ts`, `coverArt.ts`); thickness comes from its number of lessons.
 - Every heading stays on one line: use `Headline` (it fits the type size to the space), never a fixed size or a `max-w-[..ch]` on a heading. Only the three picture openings stack their title on phones.
+- `LoadingScreen` covers the first opening of the site only (1.3 to 4 seconds), never moves between pages.
 - Side space is one value, `--side` in `globals.css`: 150px on computers (from 1280px wide), less on tablets and phones. Use `shell` for a full-width row, `inset-panel` for a coloured panel that keeps the space itself, and `shell-framed` inside a full-width frame. Only the hero, the picture openings, the 2026 programme and the footer colour run to the edges; their words still keep the space.
 - The header is three floating glass pieces (name, menu, account links; no search icon) over the page, so leave at least 7rem above the first heading. Below 48rem wide (phones only) the menu becomes a full-screen white menu.
 - The footer is two short rows on wide screens. The owner asked for it to be very small, so do not add sections to it.
