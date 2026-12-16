@@ -9,7 +9,7 @@ const WEEKS = 52;
 type YearStairsProps = {
   parts: JourneyPart[];
   colours: string[];
-  /** The week picked with the slider, or null when the visitor has not touched it. */
+  /** The week to rest on while the section is closed, or null once it is open and the climb starts at week 1. */
   pickedWeek: number | null;
   still: boolean;
   /** 0 on the opening screen, then 1 to 6 as each part scrolls into place. */
@@ -19,9 +19,9 @@ type YearStairsProps = {
 };
 
 /**
- * The staircase of 52 books. It starts at the first week and climbs with the
- * scroll, in either direction, without jumps: every position is drawn live.
- * A picture of the first view shows until it is ready, or if 3D is missing.
+ * The staircase of 52 books. Closed, it rests on the chosen week. Open, it starts at
+ * the first week and climbs with the scroll, in either direction, without jumps:
+ * every position is drawn live. A picture of the first view shows if 3D is missing.
  */
 export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onMove }: YearStairsProps) {
   const holder = useRef<HTMLDivElement>(null);
@@ -62,6 +62,7 @@ export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onM
     const sharpest = Math.min(window.devicePixelRatio, 2);
     let sharpness = sharpest;
     let slowFrames = 0;
+    let wasOpen = latest.current.pickedWeek === null;
 
     const load = async () => {
       asked = true;
@@ -72,7 +73,8 @@ export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onM
         if (stopped) return made.dispose();
         stairs = made;
       } catch {
-        // No WebGL: the picture stays.
+        // No WebGL: show the picture instead.
+        if (poster.current) poster.current.style.opacity = "1";
       }
     };
 
@@ -99,10 +101,21 @@ export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onM
       // Once the page rests, the cap settles on the nearest book.
       const resting = now.still || time - restingSince > 140;
       if (resting) wanted = Math.round(wanted);
+      if (!stairs) return;
+      const isOpen = now.pickedWeek === null;
+      if (isOpen !== wasOpen) {
+        wasOpen = isOpen;
+        // Between the chosen week and the start of the climb: a soft cut, not a rush down the stairs.
+        if (week >= 0 && !now.still) {
+          week = isOpen ? 0 : Math.max(0, wanted - 3);
+          canvas.animate([{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }], { duration: 600, easing: "ease-out" });
+        }
+      }
+      // The first time it is seen, the cap climbs the last few books to its place.
+      if (week < 0 && !now.still) week = Math.max(0, wanted - 5);
       week = week < 0 || now.still ? wanted : week + (wanted - week) * (1 - Math.exp(-elapsed * (resting ? 6 : 10)));
       if (Math.abs(week - wanted) < 0.002) week = wanted;
 
-      if (!stairs) return;
       // Full sharpness when the stairs stand still; the sharpness this device can keep up with when they move.
       const moving = drawnWeek >= 0 && week !== drawnWeek;
       const size = Math.min(1500, Math.round(box.clientWidth * (moving ? sharpness : sharpest)));
@@ -110,10 +123,7 @@ export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onM
       if (size !== side) stairs.resize((side = size));
       stairs.draw(week);
       drawnWeek = week;
-      if (!canvas.isConnected) {
-        box.append(canvas);
-        if (poster.current) poster.current.style.visibility = "hidden";
-      }
+      if (!canvas.isConnected) box.append(canvas);
       // A device that cannot keep up gets a slightly softer picture instead of a jerky one.
       slowFrames = moving && slow ? slowFrames + 1 : Math.max(0, slowFrames - 0.25);
       if (slowFrames > 8 && sharpness > 0.75) {
@@ -150,7 +160,7 @@ export function YearStairs({ parts, colours, pickedWeek, still, getProgress, onM
       aria-hidden="true"
       className="relative aspect-square w-full [mask-image:linear-gradient(to_bottom,transparent,black_9%,black_86%,transparent)]"
     >
-      <Image ref={poster} src="/stairs/first.webp" alt="" fill sizes="(min-width: 1024px) 56vw, 100vw" />
+      <Image ref={poster} src="/stairs/first.webp" alt="" fill sizes="(min-width: 1024px) 56vw, 100vw" className="opacity-0" />
     </div>
   );
 }
