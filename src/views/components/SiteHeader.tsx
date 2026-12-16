@@ -91,7 +91,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
   };
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const item =
-    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] lg:px-3 lg:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] aria-[current=page]:bg-ink/[0.07] aria-expanded:bg-ink/[0.06]";
+    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] min-[84rem]:px-3 min-[84rem]:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] aria-[current=page]:bg-ink/[0.07] aria-expanded:bg-ink/[0.06]";
 
   return (
     <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3.5 md:px-5 md:pt-5 lg:px-7 min-[80rem]:px-[var(--side)]">
@@ -147,7 +147,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
           <a href={site.login} className={item}>
             Log in
           </a>
-          <a href={site.signUp} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] lg:px-4 lg:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
+          <a href={site.signUp} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] min-[84rem]:px-4 min-[84rem]:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
             Sign up
           </a>
         </div>
