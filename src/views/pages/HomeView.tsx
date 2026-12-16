@@ -201,7 +201,7 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
             <li key={person.name}>
               <Portrait name={person.name} photo={person.photo} />
               <h3 className="mt-4 text-xl">{person.name}</h3>
-              <p className="mt-1 text-base leading-snug text-ink-soft">{person.role}</p>
+              <p className="mt-1 text-base leading-snug text-ink-soft text-left">{person.role}</p>
             </li>
           ))}
         </ul>

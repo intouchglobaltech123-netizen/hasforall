@@ -8,8 +8,8 @@ import { formatPrice, plural } from "@/lib/format";
 import { site } from "@/models/site.model";
 import { HomeLink } from "./HomeLink";
 import { Icon } from "./Icon";
+import { Logo } from "./Logo";
 import { TopicPicture } from "./TopicPicture";
-import { Wordmark } from "./Wordmark";
 
 const links = [
   { href: "/#year", label: "2026 programme" },
@@ -104,8 +104,8 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
 
       {/* Three floating pieces: the name, the menu, and the account links. */}
       <div className="relative z-10 flex items-center justify-between gap-3 nav:grid nav:max-lg:gap-1.5 nav:grid-cols-[1fr_auto_1fr]">
-        <HomeLink aria-label="HASforall home" onClick={close} className={`${pill} flex h-13 pl-2.5 pr-4 nav:h-12 nav:max-lg:h-11 nav:max-lg:pl-1.5 nav:max-lg:pr-3 nav:justify-self-start`}>
-          <Wordmark />
+        <HomeLink aria-label="HASforall home" onClick={close} className={`${pill} flex h-13 bg-white! px-3 nav:h-12 nav:max-lg:h-11 nav:max-lg:px-2.5 nav:justify-self-start`}>
+          <Logo className="h-[2.625rem] nav:h-10 nav:max-lg:h-9" />
         </HomeLink>
 
         <nav aria-label="Main" className={`${pill} hidden h-12 px-1.5 max-lg:h-11 max-lg:px-1 nav:flex`}>

@@ -33,6 +33,8 @@ To add a page: model (if it needs data), controller method, view in `src/views/p
   - The staircase of 52 books is live 3D (`views/components/YearStairs.tsx`, `views/three/yearStairs.ts`), so it moves smoothly at any scroll position. Its models and soft light were baked in Blender into `views/three/data/stairs.json`. `public/stairs/first.webp` is its opening view, shown until it is ready or when WebGL is missing. The section is one screen until the visitor clicks "Read more"; Closed, the stairs rest on the day in the card. Open, it starts at week 1 and climbs through the six parts as the page goes down. Keep it closed by default: the owner found the open version too long.
   - `public/topics`: one picture for each subject. `public/scenes`: bundles, products and About.
 - Every course is a book. Cover colour and pattern come from its topic (`topic.model.ts`, `coverArt.ts`); thickness comes from its number of lessons.
+- The logo is the academy's own file (`Logo.tsx`), smiling face included; never redraw it. Always on a light background.
+- The courses page is a list, one course per row (`CourseRow`): book, details, saving and price, like a shop. The owner asked for this. Home and "You could also take" use `CourseTile`.
 - Every heading stays on one line: use `Headline` (it fits the type size to the space), never a fixed size or a `max-w-[..ch]` on a heading. Only the three picture openings stack their title on phones.
 - The hero has a glass course finder on the empty wall, the academy figures beside the books and drifting dust. The owner found the bare picture plain; keep text in it left-aligned, not justified.
 - `LoadingScreen` covers the first opening of the site only (1.3 to 4 seconds), never moves between pages.

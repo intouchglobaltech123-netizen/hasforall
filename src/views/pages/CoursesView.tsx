@@ -3,7 +3,7 @@ import type { CourseController } from "@/controllers/course.controller";
 import { plural } from "@/lib/format";
 import { buttonClass } from "@/views/components/Button";
 import { CourseFilters } from "@/views/components/CourseFilters";
-import { CourseTile } from "@/views/components/CourseTile";
+import { CourseRow } from "@/views/components/CourseRow";
 import { PageIntro } from "@/views/components/PageIntro";
 
 export function CoursesView({ query, courses, total, nextShow, topics, categories }: ReturnType<typeof CourseController.list>) {
@@ -31,9 +31,9 @@ export function CoursesView({ query, courses, total, nextShow, topics, categorie
             </Link>
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-14">
+          <div className="mt-4 border-t border-line">
             {courses.map((course) => (
-              <CourseTile key={course.id} course={course} />
+              <CourseRow key={course.id} course={course} />
             ))}
           </div>
         )}

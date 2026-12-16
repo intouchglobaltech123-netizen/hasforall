@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Wordmark } from "./Wordmark";
+import { Logo } from "./Logo";
 
 /** From the bottom book up: colour, width and how far it sits off centre. */
 const books = [
@@ -90,7 +90,7 @@ export function LoadingScreen() {
           </span>
         ))}
         <span className="mt-8">
-          <Wordmark />
+          <Logo className="h-14" />
         </span>
         <span className="mt-5 block h-1 w-40 overflow-hidden rounded-full bg-line">
           <span className="loading-bar block h-full rounded-full bg-blue" />
