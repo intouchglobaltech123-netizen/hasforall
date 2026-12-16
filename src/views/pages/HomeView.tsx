@@ -31,7 +31,7 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
   const [trainTheTrainer, ...otherTrainerCourses] = trainerCourses;
   return (
     <>
-      <Hero courseCount={courseCount} />
+      <Hero courseCount={courseCount} topics={topics.map(({ id, name }) => ({ id, name }))} />
       <YearJourney parts={parts} />
 
       <section className="pb-2.5 pt-24 md:pt-36" aria-labelledby="topics">
