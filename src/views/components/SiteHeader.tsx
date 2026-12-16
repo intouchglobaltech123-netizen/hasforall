@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { LayoutData, NavTopic } from "@/controllers/layout.controller";
 import { formatPrice, plural } from "@/lib/format";
 import { site } from "@/models/site.model";
+import { HomeLink } from "./HomeLink";
 import { Icon } from "./Icon";
 import { TopicPicture } from "./TopicPicture";
 import { Wordmark } from "./Wordmark";
@@ -90,7 +91,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
   };
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const item =
-    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[54rem]:px-2.5 min-[54rem]:text-[0.875rem] lg:px-3 lg:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] aria-[current=page]:bg-ink/[0.07] aria-expanded:bg-ink/[0.06]";
+    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] lg:px-3 lg:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] aria-[current=page]:bg-ink/[0.07] aria-expanded:bg-ink/[0.06]";
 
   return (
     <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3.5 md:px-5 md:pt-5 lg:px-7 min-[80rem]:px-[var(--side)]">
@@ -103,11 +104,14 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
 
       {/* Three floating pieces: the name, the menu, and the account links. */}
       <div className="relative z-10 flex items-center justify-between gap-3 nav:grid nav:max-lg:gap-1.5 nav:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label="HASforall home" onClick={close} className={`${pill} flex h-13 pl-2.5 pr-4 nav:h-12 nav:max-lg:h-11 nav:max-lg:pl-1.5 nav:max-lg:pr-3 nav:justify-self-start`}>
+        <HomeLink aria-label="HASforall home" onClick={close} className={`${pill} flex h-13 pl-2.5 pr-4 nav:h-12 nav:max-lg:h-11 nav:max-lg:pl-1.5 nav:max-lg:pr-3 nav:justify-self-start`}>
           <Wordmark />
-        </Link>
+        </HomeLink>
 
         <nav aria-label="Main" className={`${pill} hidden h-12 px-1.5 max-lg:h-11 max-lg:px-1 nav:flex`}>
+          <HomeLink onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={item}>
+            Home
+          </HomeLink>
           <div {...hover}>
             <button
               ref={coursesButton}
@@ -128,7 +132,13 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
           </div>
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={close} aria-current={isCurrent(link.href) ? "page" : undefined} className={item}>
-              {link.label}
+              {link.href === "/#year" ? (
+                <span>
+                  2026<span className="max-[58.5rem]:sr-only"> programme</span>
+                </span>
+              ) : (
+                link.label
+              )}
             </Link>
           ))}
         </nav>
@@ -137,7 +147,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
           <a href={site.login} className={item}>
             Log in
           </a>
-          <a href={site.signUp} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[54rem]:text-[0.875rem] lg:px-4 lg:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
+          <a href={site.signUp} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] lg:px-4 lg:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
             Sign up
           </a>
         </div>
@@ -218,6 +228,12 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
           </Link>
 
           <ul className="mt-3 divide-y divide-line">
+            <li>
+              <HomeLink onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={`${row} aria-[current=page]:text-blue`}>
+                Home
+                <Icon name="chevron" className="size-5 -rotate-90 text-ink-soft" />
+              </HomeLink>
+            </li>
             <li>
               <button
                 type="button"

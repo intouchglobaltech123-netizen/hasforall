@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/models/site.model";
+import { HomeLink } from "./HomeLink";
 import { Icon } from "./Icon";
 import { Wordmark } from "./Wordmark";
 
@@ -35,9 +36,9 @@ export function SiteFooter() {
     <footer className="on-dark mx-2.5 mb-2.5 mt-auto rounded-[1.75rem] bg-ink text-[0.875rem] leading-snug 2xl:text-[0.9375rem] text-white/80">
       <div className="shell-framed grid gap-x-10 gap-y-3.5 py-5 md:grid-cols-[1fr_auto] md:items-center xl:grid-cols-[auto_1fr_auto] xl:py-6">
         <div>
-          <Link href="/" aria-label="HASforall home" className="inline-block text-white">
+          <HomeLink aria-label="HASforall home" className="inline-block text-white">
             <Wordmark light />
-          </Link>
+          </HomeLink>
           <p className="mt-2 max-w-[24ch] max-sm:hidden">Happiness and Success Academy, Puducherry</p>
         </div>
 
