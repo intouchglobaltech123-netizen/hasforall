@@ -3,6 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
+import type { CoursePicture } from "@/models/course.model";
 import type { Topic } from "@/models/topic.model";
 import { thickness } from "@/views/components/coverArt";
 import { createCoverTexture } from "./coverTexture";
@@ -14,20 +15,21 @@ type CourseBookProps = {
   title: string;
   lessons: number;
   look: Pick<Topic, "id" | "cover" | "onCover" | "accents">;
+  picture: CoursePicture | null;
   fallback: ReactNode;
 };
 
 const WIDTH = 2.05;
 const HEIGHT = 2.87;
 
-function StandingBook({ title, lessons, look, still }: Omit<CourseBookProps, "fallback"> & { still: boolean }) {
+function StandingBook({ title, lessons, look, picture, still }: Omit<CourseBookProps, "fallback"> & { still: boolean }) {
   const group = useRef<THREE.Group>(null);
   const motion = useRef({ time: 0, turn: 0, push: 0, dragging: false, lastX: 0 });
   const canvas = useThree((state) => state.gl.domElement);
   const depth = 0.16 + thickness(lessons) * 0.85;
 
   const book = useMemo(() => createBookGeometry(), []);
-  const cover = useMemo(() => createCoverTexture(title, look), [title, look]);
+  const cover = useMemo(() => createCoverTexture(title, look, picture), [title, look, picture]);
   useEffect(
     () => () => {
       book.cover.dispose();

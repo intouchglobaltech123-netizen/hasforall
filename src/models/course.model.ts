@@ -1,3 +1,4 @@
+import pictures from "./data/course-pictures.json";
 import records from "./data/courses.json";
 import type { TopicId } from "./topic.model";
 
@@ -26,7 +27,11 @@ type CourseRecord = {
   url: string;
 };
 
-export type Course = CourseRecord & { slug: string };
+/** The academy's own course picture: "wide" is 8 by 5. */
+export type CoursePicture = { src: string; shape: "wide" | "square" };
+
+/** picture is null when the live site has none. */
+export type Course = CourseRecord & { slug: string; picture: CoursePicture | null };
 
 export type PriceBand = "free" | "under-500" | "500-999" | "1000-4999" | "5000-up";
 export type CourseSort = "featured" | "price-low" | "price-high" | "newest" | "title";
@@ -51,11 +56,22 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+const PICTURES = "https://www.hasforall.com/uploads/thumbnails/course_thumbnails/optimized/course_thumbnail_default-new_";
+
+function pictureOf(id: number): CoursePicture | null {
+  for (const shape of ["wide", "square"] as const) {
+    const file = (pictures[shape] as Record<string, string>)[id];
+    if (file) return { src: `${PICTURES}${file}.jpg`, shape };
+  }
+  return null;
+}
+
 /** Listings with no lessons (ID 161, a duplicate) are kept in the data but not shown. */
 const courses: Course[] = (records as CourseRecord[])
   .filter((course) => course.lessons > 0)
   .map((course) => ({
     ...course,
+    picture: pictureOf(course.id),
     slug: `${slugify([course.title, course.subtitle ?? ""].join(" "))}-${course.id}`,
   }));
 

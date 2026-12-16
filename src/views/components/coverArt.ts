@@ -68,11 +68,11 @@ export const coverArt: Record<TopicId, CoverShape[]> = {
   ],
 };
 
-/** Title size as a share of the cover's width, so long titles still fit. */
-export const titleScale = (title: string) => {
+/** Title size as a share of the cover's width, so long titles still fit. A square picture leaves less room. */
+export const titleScale = (title: string, short = false) => {
   const longest = Math.max(...title.split(/[\s-]+/).map((word) => word.length));
   const byLength = title.length < 18 ? 0.158 : title.length < 30 ? 0.125 : title.length < 42 ? 0.105 : 0.09;
-  return Math.min(byLength, 1.5 / longest);
+  return Math.min(byLength, 1.5 / longest) * (!short ? 1 : title.length < 24 ? 0.84 : 0.72);
 };
 
 /** Thickness from 0 to 1. Uses a root so that 21 and 365 lessons both look right. */

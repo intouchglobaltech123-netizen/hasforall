@@ -29,6 +29,7 @@ export function CourseView({ course, detail, topic, related, bundles }: CourseDa
           <CourseBook
             title={course.title}
             lessons={course.lessons}
+            picture={course.picture}
             look={{ id: topic.id, cover: topic.cover, onCover: topic.onCover, accents: topic.accents }}
             fallback={
               <div className="absolute inset-0 m-auto h-fit w-2/5">

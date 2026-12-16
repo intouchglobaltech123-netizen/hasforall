@@ -14,7 +14,7 @@ export function CourseRow({ course }: { course: Course }) {
 
   return (
     <article className="book-link group relative grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 border-b border-line py-5 sm:grid-cols-[9.5rem_1fr] sm:gap-x-6 md:grid-cols-[10.5rem_1fr_auto] md:gap-x-8 md:py-6">
-      <div className="self-start rounded-3xl bg-mist px-[20%] py-[13%] transition-colors group-hover:bg-sky max-md:row-span-2">
+      <div className="self-start rounded-3xl bg-mist px-[14%] py-[10%] transition-colors group-hover:bg-sky max-md:row-span-2">
         <Book course={course} />
       </div>
 
