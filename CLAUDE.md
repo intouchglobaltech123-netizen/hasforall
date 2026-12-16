@@ -1,0 +1,52 @@
+# HASforall website
+
+Website for Happiness and Success Academy (HAS Academy), Puducherry. Claude Code reads this file at the start of every session.
+
+@AGENTS.md
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, three.js through React Three Fiber.
+
+- `npm run dev` starts the site on http://localhost:3000
+- `npm run build`, `npm run lint` and `npx tsc --noEmit` must pass before work is finished
+
+## MVC structure
+
+| Layer | Folder | Rule |
+| --- | --- | --- |
+| Model | `src/models` | Types, data access, validation. Data is in `src/models/data`. No React. |
+| Controller | `src/controllers` | Reads URL input, calls models, returns what a view needs. No JSX. |
+| View | `src/views` | `pages`, `components`, and `three` for 3D. Gets data through props. |
+| Routes | `src/app` | Thin: call one controller, render one view. No logic here. |
+
+To add a page: model (if it needs data), controller method, view in `src/views/pages`, then a route.
+
+## Design rules
+
+- The look is modern (2026) and professional. The owner rejected flowers, cartoon figures, and a serif "old" look.
+- Pages are made of large rounded panels (`rounded-[1.75rem]`) with a small gap to the screen edge. Cards use `rounded-3xl`; buttons and chips are pills.
+- Mona Sans everywhere. Headings are large, weight 600, with tight spacing.
+- Colours are in `src/app/globals.css`: ink, blue, sun, sky, mist. Use these names, not new hex values.
+- Pictures are rendered in Blender and look like product photos:
+  - `public/hero`: the opening film. `wide` has 32 frames, `tall` has 20. Scrolling plays them (`HeroFilm.tsx`).
+  - The staircase of 52 books is live 3D (`views/components/YearStairs.tsx`, `views/three/yearStairs.ts`), so it moves smoothly at any scroll position. Its models and soft light were baked in Blender into `views/three/data/stairs.json`. `public/stairs/first.webp` is its opening view, shown until it is ready or when WebGL is missing. The section is one screen until the visitor clicks "Read more"; then it starts at week 1 and climbs through the six parts as the page goes down. Keep it closed by default: the owner found the open version too long.
+  - `public/topics`: one picture for each subject. `public/scenes`: bundles, products and About.
+- Every course is a book. Cover colour and pattern come from its topic (`topic.model.ts`, `coverArt.ts`); thickness comes from its number of lessons.
+- Every heading stays on one line: use `Headline` (it fits the type size to the space), never a fixed size or a `max-w-[..ch]` on a heading. Only the three picture openings stack their title on phones.
+- Side space is one value, `--side` in `globals.css`: 150px on computers (from 1280px wide), less on tablets and phones. Use `shell` for a full-width row, `inset-panel` for a coloured panel that keeps the space itself, and `shell-framed` inside a full-width frame. Only the hero, the picture openings, the 2026 programme and the footer colour run to the edges; their words still keep the space.
+- The header is three floating glass pieces (name, menu, account links; no search icon) over the page, so leave at least 7rem above the first heading. Below 48rem wide (phones only) the menu becomes a full-screen white menu.
+- The footer is two short rows on wide screens. The owner asked for it to be very small, so do not add sections to it.
+- Sentence case. Plain words. No all-caps labels.
+- Must work from 320 px up, with a keyboard, and with reduced motion.
+
+## Content rules
+
+- `courses.json` came from the live site on 16 December 2026. `sourceTitle` is the original title; `title` is the cleaned one.
+- Course 161 is an empty duplicate of 160. It stays in the data but is hidden.
+- `durationOnSite` and `enrolled` are not shown: the durations look wrong on the live site.
+- `programme-2026.json` assigns weekly courses to weeks by their order. Weeks 51 and 52 have no course yet.
+- `reviews.json` holds summaries of the 16 reviews on the live site, not the exact words. Do not put quotation marks around them.
+- `course-details.json` has descriptions and outlines for 7 courses, keyed by course ID. The other courses have none yet; add them there and the course page shows them.
+- Never invent reviews, course descriptions or numbers.
+- Payment and login happen on hasforall.com. Course pages link there.

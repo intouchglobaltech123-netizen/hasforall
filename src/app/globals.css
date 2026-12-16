@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* Screen shapes, used by the hero: its picture has an upright and a sideways version. */
+@custom-variant tall (@media (max-aspect-ratio: 9/10));
+@custom-variant wide (@media (min-aspect-ratio: 901/1000));
+@custom-variant short (@media (max-height: 720px));
+
+/* Palette taken from the rendered pictures: studio blue, coral, amber and a near-black navy. */
+@theme {
+  --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b1020;
+  --color-ink-soft: #545c70;
+  --color-blue: #1f55f0;
+  --color-blue-deep: #1440c4;
+  --color-red: #d9431f;
+  --color-sun: #ffc247;
+  --color-sky: #e4ecfd;
+  --color-mist: #f3f5f9;
+  --color-line: #dfe3ea;
+
+  --breakpoint-xs: 30rem;
+  /* The width at which the whole menu fits in the bar. */
+  --breakpoint-nav: 48rem;
+}
+
+/*
+ * Space at the left and right of every page: 150px on a computer, less on smaller
+ * screens. Beyond a 1920px window the content stops growing and stays centred.
+ */
+:root {
+  --side: 1.25rem;
+  @variant md {
+    --side: max(clamp(2.5rem, 2.5rem + (100vw - 48rem) * 0.215, 150px), (100vw - 1620px) / 2);
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    /* A slim, light scrollbar, also when the device is in dark mode. */
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: #a7b1c6 transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    /* Tight, large headings; small ones are loosened below. */
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  h3 {
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  p,
+  dd {
+    /* Both edges straight; long words may break so the gaps stay small. */
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 9 4 4;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sun);
+  }
+}
+
+/* A full-width row whose content keeps the side space. */
+@utility shell {
+  width: 100%;
+  padding-inline: var(--side);
+}
+/* The same, inside a frame that already stands 0.625rem off the edge. */
+@utility shell-framed {
+  width: 100%;
+  padding-inline: var(--side);
+  @variant md {
+    padding-inline: calc(var(--side) - 0.625rem);
+  }
+}
+/* A coloured panel that itself keeps the side space. */
+@utility inset-panel {
+  margin-inline: 0.5rem;
+  @variant md {
+    margin-inline: var(--side);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 1rem;
+  border: 1px solid #7b879c;
+  background: white;
+  padding: 0.5rem 0.875rem;
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+}
+
+/*
+ * A course is a book. --depth is its thickness, set from the number of lessons.
+ * Pointing at a book opens its cover.
+ */
+@layer components {
+  .book {
+    position: relative;
+    aspect-ratio: 5 / 7;
+    container-type: inline-size;
+    transform-style: preserve-3d;
+    transform: rotateX(4deg) rotateY(-24deg);
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .book-scene {
+    perspective: 900px;
+  }
+  .book-cover,
+  .book-page,
+  .book-back,
+  .book-edge,
+  .book-top {
+    position: absolute;
+    backface-visibility: hidden;
+  }
+  .book-cover,
+  .book-page,
+  .book-back {
+    inset: 0;
+    border-radius: 2px 6px 6px 2px;
+  }
+  .book-cover {
+    overflow: hidden;
+    backface-visibility: visible;
+    transform: translateZ(calc(var(--depth) / 2));
+    transform-origin: left center;
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* The hinge every hardback has beside its spine. */
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0, rgb(255 255 255 / 0.2) 3.5%, rgb(0 0 0 / 0.14) 6%, transparent 9%);
+  }
+  .book-page {
+    inset: 2% 3% 2% 0;
+    background: repeating-linear-gradient(#fff 0 9px, #dbe4f1 9px 10px);
+    transform: translateZ(calc(var(--depth) / 2 - 2px));
+  }
+  .book-back {
+    transform: translateZ(calc(var(--depth) / -2)) rotateY(180deg);
+    box-shadow: 0 0 34px 6px rgb(12 27 61 / 0.32);
+    backface-visibility: visible;
+  }
+  .book-edge {
+    top: 1.5%;
+    bottom: 1.5%;
+    right: calc(var(--depth) / -2 + 3px);
+    width: var(--depth);
+    background: repeating-linear-gradient(90deg, #fff 0 2px, #cbd6e6 2px 3px);
+    transform: rotateY(90deg);
+  }
+  .book-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .book-link:hover .book {
+      transform: rotateX(4deg) rotateY(-14deg) translateX(6%);
+    }
+    .book-link:hover .book-cover {
+      transform: translateZ(calc(var(--depth) / 2)) rotateY(-38deg);
+    }
+  }
+
+  .menu-panel {
+    transform-origin: top;
+    animation: menu-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mobile-menu {
+    animation: menu-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.985);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .mobile-menu {
+      animation: none;
+    }
+  }
+
+  .day-range {
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+  }
+  .day-range::-webkit-slider-runnable-track {
+    height: 0.625rem;
+    border-radius: 1rem;
+    background: var(--track);
+  }
+  .day-range::-moz-range-track {
+    height: 0.625rem;
+    border-radius: 1rem;
+    background: var(--track);
+  }
+  .day-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: -0.5625rem;
+    border-radius: 50%;
+    border: 4px solid var(--color-ink);
+    background: var(--color-sun);
+    cursor: grab;
+  }
+  .day-range::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 4px solid var(--color-ink);
+    background: var(--color-sun);
+    cursor: grab;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* One-line headings: as large as the space allows, up to --largest. See Headline.tsx. */
+.headline {
+  container-type: inline-size;
+  width: 100%;
+}
+.headline > * {
+  font-size: clamp(1.125rem, calc(100cqi / var(--ems)), var(--largest));
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/*
+ * Filter menus: the list itself is styled too, where the browser allows it. Its colours
+ * are all set here, because a device in dark mode would otherwise write in white.
+ */
+.pick,
+.pick option {
+  color-scheme: light;
+  color: var(--color-ink);
+}
+.pick {
+  appearance: none;
+}
+.pick.is-on {
+  color: var(--color-blue-deep);
+}
+.pick option {
+  background: white;
+}
+@supports (appearance: base-select) {
+  .pick,
+  .pick::picker(select) {
+    appearance: base-select;
+  }
+  .pick {
+    display: flex;
+    align-items: center;
+  }
+  .pick::picker-icon {
+    display: none;
+  }
+  .pick::picker(select) {
+    color-scheme: light;
+    color: var(--color-ink);
+    margin-block: 0.375rem;
+    min-width: max(anchor-size(self-inline), 11rem);
+    max-height: 20rem;
+    border: 0;
+    border-radius: 1rem;
+    background: white;
+    padding: 0.375rem;
+    box-shadow: 0 18px 40px -12px rgb(11 16 32 / 0.3), 0 0 0 1px rgb(11 16 32 / 0.08);
+    scrollbar-width: thin;
+  }
+  .pick option {
+    min-height: 0;
+    border-radius: 0.625rem;
+    padding: 0.4375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .pick option:is(:hover, :focus-visible) {
+    background: var(--color-mist);
+    outline: none;
+  }
+  .pick option:checked {
+    background: var(--color-sky);
+    color: var(--color-blue-deep);
+  }
+  .pick option::checkmark {
+    display: none;
+  }
+}
+
+/* The 21 days tick themselves off as the section scrolls by. */
+.day-tick {
+  scale: 0;
+}
+.day-tick.is-last {
+  scale: 1;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .habit {
+      view-timeline: --habit;
+    }
+    .day-tick,
+    .day-tick.is-last {
+      animation: tick linear both;
+      animation-timeline: --habit;
+      animation-range: cover calc(18% + var(--day) * 1.5%) cover calc(21% + var(--day) * 1.5%);
+    }
+    @keyframes tick {
+      from {
+        scale: 0;
+      }
+      to {
+        scale: 1;
+      }
+    }
+  }
+}
+
+/* Panels grow into place as they enter the screen, tied to the scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grow-in {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes grow-in {
+      from {
+        transform: translateY(3rem) scale(0.95);
+      }
+    }
+  }
+}

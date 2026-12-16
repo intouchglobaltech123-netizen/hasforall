@@ -1,0 +1,94 @@
+[
+ {
+  "courseId": 127,
+  "firstWeek": 1,
+  "lastWeek": 9,
+  "weeklyCourseIds": [
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136
+  ]
+ },
+ {
+  "courseId": 137,
+  "firstWeek": 10,
+  "lastWeek": 18,
+  "weeklyCourseIds": [
+   138,
+   141,
+   142,
+   143,
+   145,
+   146,
+   147,
+   149,
+   150
+  ]
+ },
+ {
+  "courseId": 153,
+  "firstWeek": 19,
+  "lastWeek": 27,
+  "weeklyCourseIds": [
+   154,
+   155,
+   158,
+   159,
+   163,
+   164,
+   165,
+   166,
+   167
+  ]
+ },
+ {
+  "courseId": 168,
+  "firstWeek": 28,
+  "lastWeek": 35,
+  "weeklyCourseIds": [
+   169,
+   170,
+   171,
+   174,
+   175,
+   176,
+   177,
+   178
+  ]
+ },
+ {
+  "courseId": 179,
+  "firstWeek": 36,
+  "lastWeek": 44,
+  "weeklyCourseIds": [
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188
+  ]
+ },
+ {
+  "courseId": 190,
+  "firstWeek": 45,
+  "lastWeek": 52,
+  "weeklyCourseIds": [
+   191,
+   192,
+   193,
+   194,
+   196,
+   197
+  ]
+ }
+]
