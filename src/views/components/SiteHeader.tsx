@@ -167,10 +167,11 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
             </Link>
           ) : (
             <>
-              <Link href="/login" onClick={() => pick("/login")} {...mark("/login")} className={`${item} data-on:bg-ink/[0.07]! data-on:text-ink!`}>
+              <Link href="/login" onClick={() => pick("/login")} {...mark("/login")} className={item}>
                 Log in
               </Link>
-              <Link href="/signup" onClick={() => pick("/signup")} aria-current={current === "/signup" ? "page" : undefined} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] min-[84rem]:px-4 min-[84rem]:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
+              {/* Blue invites people to sign up, except while "Log in" is the one that is lit. */}
+              <Link href="/signup" onClick={() => pick("/signup")} aria-current={current === "/signup" ? "page" : undefined} className={`flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] min-[84rem]:px-4 min-[84rem]:text-[0.9375rem] transition-colors ${lit === "/login" ? "hover:bg-ink/[0.06]" : "bg-blue text-white hover:bg-blue-deep"}`}>
                 Sign up
               </Link>
             </>

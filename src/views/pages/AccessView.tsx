@@ -7,8 +7,8 @@ import { Headline } from "@/views/components/Headline";
 const link = "font-semibold text-blue underline-offset-4 hover:underline";
 
 const words = {
-  login: { title: "Welcome back", other: "New here?", otherLink: "Sign up", otherHref: "/signup" },
-  signup: { title: "Create your account", other: "Already have an account?", otherLink: "Log in", otherHref: "/login" },
+  login: { title: "Log in", other: "New here?", otherLink: "Sign up", otherHref: "/signup" },
+  signup: { title: "Sign up", other: "Already have an account?", otherLink: "Log in", otherHref: "/login" },
 };
 
 /** Log in and sign up: the form on one side, a picture on the other. */
@@ -18,7 +18,7 @@ export function AccessView({ mode }: { mode: "login" | "signup" }) {
     <section className="p-2 pb-10 md:p-2.5 md:pb-12">
       <div className="grid overflow-hidden rounded-[1.75rem] bg-mist md:min-h-[min(54rem,calc(100svh-1.25rem))] md:grid-cols-2">
         <div className="mx-auto flex w-full max-w-[30rem] flex-col justify-center px-5 pb-10 pt-28 sm:px-8">
-          <Headline as="h1" size="item">
+          <Headline as="h1" size="panel">
             {title}
           </Headline>
           <p className="mb-7 mt-2 text-left text-lg text-ink-soft">
