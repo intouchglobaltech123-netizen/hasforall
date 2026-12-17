@@ -37,7 +37,7 @@ To add a page: model (if it needs data), controller method, view in `src/views/p
 - The logo is the academy's own file (`Logo.tsx`), smiling face included; never redraw it. Always on a light background.
 - The 2026 programme is its own page, `/programme-2026` (`ProgrammeView`); the owner did not want it on the home page. The home page leads to it from the hero, the menu and `ExploreCards`.
 - Every page opens at its top, also after a refresh (`PageStart.tsx`). Mark a link `data-keep-place` when it only changes part of the page it is on.
-- Services opens with its own picture (`scenes/services-*`, rendered like the others). Its group cards and session cards are each the same size, and "Ask about these" opens the contact form with the group filled in (`/contact?programme=`).
+- Services and Instructors use light colours only: no navy, black or strong blue panels, and no black buttons. The owner asked for this. Services opens with its own picture (`scenes/services-*`), and its cards have pale pictures of their own (`public/services`). Its group cards and session cards are each the same size, and "Ask about these" opens the contact form with the group filled in (`/contact?programme=`).
 - Instructors opens with the team standing together, the founder in the middle, then the founder's panel, then one equal card for each coach. Portraits are 4 by 5, like the academy's photos.
 - The Courses menu is a plain list of subjects with their counts; the owner asked for no pictures in it. One menu item at a time is lit in blue (`lit` in `SiteHeader`): what was just clicked, or the page itself.
 - Cards marked `data-tilt` lean towards the pointer or the pressing finger (`CardTilt.tsx`). Mark new cards too; a `data-tilt-face` inside limits it to one part.

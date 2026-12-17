@@ -1,20 +1,19 @@
+import Image from "next/image";
 import type { PageController } from "@/controllers/page.controller";
 import { site } from "@/models/site.model";
-import type { TopicId } from "@/models/topic.model";
 import { ButtonLink } from "@/views/components/Button";
 import { Headline } from "@/views/components/Headline";
 import { PictureHero } from "@/views/components/PictureHero";
 import { TickList } from "@/views/components/TickList";
-import { TopicPicture } from "@/views/components/TopicPicture";
 
-/** The picture for each group, and the colour of its backdrop so that the card continues it. */
-const looks: { picture: TopicId; colour: string; dark?: boolean }[] = [
-  { picture: "work", colour: "#273e6a", dark: true },
-  { picture: "habits", colour: "#f0c08e" },
-  { picture: "family", colour: "#5cbc94" },
-  { picture: "teach", colour: "#dddfe1" },
-];
-const sessionPictures: TopicId[] = ["mind", "energy", "soul"];
+/** Each card continues the pale backdrop of its picture, so the two read as one. */
+const groupColours: Record<string, string> = {
+  companies: "#dfd8ff",
+  colleges: "#ffddc7",
+  schools: "#ccf2e1",
+  academy: "#faeac0",
+};
+const sessionPictures = ["clarity", "healing", "tarot"];
 
 export function ServicesView({ groups, sessions }: ReturnType<typeof PageController.services>) {
   return (
@@ -24,7 +23,7 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
         picture="services"
         actions={
           <>
-            <ButtonLink href="#groups" variant="ink">
+            <ButtonLink href="#groups">
               For groups
             </ButtonLink>
             <ButtonLink href="#sessions" variant="light">
@@ -41,38 +40,35 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
           <Headline id="groups-title">Programmes for groups</Headline>
         </div>
         <ul className="inset-panel mt-8 grid gap-2 md:mt-12 md:grid-cols-2 md:gap-4">
-          {groups.map((group, index) => {
-            const { picture, colour, dark = false } = looks[index];
-            return (
+          {groups.map((group) => (
               <li
                 key={group.id}
                 id={group.id}
                 data-tilt
-                className={`flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] ${dark ? "on-dark text-white" : ""}`}
-                style={{ backgroundColor: colour }}
+                className="flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem]"
+                style={{ backgroundColor: groupColours[group.id] }}
               >
-                <div className="relative h-56 shrink-0 [mask-image:linear-gradient(black_72%,transparent)] sm:h-72 md:max-lg:h-52 2xl:h-80">
-                  <TopicPicture id={picture} sizes="(min-width: 768px) 45vw, 100vw" className="object-[50%_62%]" />
+                <div className="relative aspect-[8/5] shrink-0 [mask-image:linear-gradient(black_80%,transparent)]">
+                  <Image src={`/services/${group.id}.webp`} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-6 pt-2 lg:p-8 lg:pt-2">
                   <Headline as="h3" size="small">
                     {group.title}
                   </Headline>
-                  <p className={`mt-2 text-left text-lg leading-snug ${dark ? "text-white/80" : "text-ink/80"}`}>{group.summary}</p>
+                  <p className="mt-2 text-left text-lg leading-snug text-ink/80">{group.summary}</p>
                   <ul className="mb-7 mt-5 flex flex-wrap gap-1.5">
                     {group.programmes.map((programme) => (
-                      <li key={programme} className={`rounded-2xl px-3.5 py-1.5 text-[0.9375rem] font-medium leading-snug ${dark ? "bg-white/15" : "bg-white/70"}`}>
+                      <li key={programme} className="rounded-2xl bg-white/80 px-3.5 py-1.5 text-[0.9375rem] font-medium leading-snug">
                         {programme}
                       </li>
                     ))}
                   </ul>
-                  <ButtonLink href={`/contact?programme=${group.id}`} variant={dark ? "light" : "ink"} className="mt-auto self-start">
+                  <ButtonLink href={`/contact?programme=${group.id}`} className="mt-auto self-start">
                     Ask about these
                   </ButtonLink>
                 </div>
               </li>
-            );
-          })}
+          ))}
         </ul>
       </section>
 
@@ -82,9 +78,9 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
         </div>
         <ul className="inset-panel mt-8 grid gap-2 md:mt-12 md:gap-4 lg:grid-cols-3">
           {sessions.map((session, index) => (
-            <li key={session.title} data-tilt className="flex flex-col overflow-hidden rounded-[1.75rem] bg-mist md:max-lg:grid md:max-lg:grid-cols-2">
-              <div className="relative h-56 shrink-0 md:max-lg:h-auto">
-                <TopicPicture id={sessionPictures[index]} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-[50%_60%]" />
+            <li key={session.title} data-tilt className="flex flex-col overflow-hidden rounded-[1.75rem] bg-mist">
+              <div className="relative aspect-[8/5] shrink-0 md:max-lg:aspect-[5/2]">
+                <Image src={`/services/${sessionPictures[index]}.webp`} alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-6 2xl:p-8">
                 <Headline as="h3" size="small">
@@ -104,18 +100,18 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
         </p>
       </section>
 
-      <section className="on-dark inset-panel my-16 flex flex-col items-start gap-7 rounded-[1.75rem] bg-blue px-6 py-10 text-white md:my-24 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-12" aria-labelledby="ask">
+      <section className="inset-panel my-16 flex flex-col items-start gap-7 rounded-[1.75rem] bg-[#faeac0] px-6 py-10 md:my-24 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-12" aria-labelledby="ask">
         <div className="w-full min-w-0 lg:flex-1">
           <Headline id="ask" size="small">
             Not sure which one fits?
           </Headline>
-          <p className="mt-2 text-left text-lg leading-snug text-white/85">Tell the academy who it is for, and when.</p>
+          <p className="mt-2 text-left text-lg leading-snug text-ink/80">Tell the academy who it is for, and when.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <ButtonLink href="/contact" variant="light">
+          <ButtonLink href="/contact">
             Ask the academy
           </ButtonLink>
-          <ButtonLink href={site.phoneHref} className="border border-white/60 hover:bg-white hover:text-ink">
+          <ButtonLink href={site.phoneHref} variant="light">
             Call {site.phone}
           </ButtonLink>
         </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PageController } from "@/controllers/page.controller";
 import { plural } from "@/lib/format";
@@ -9,7 +10,6 @@ import { Headline } from "@/views/components/Headline";
 import { Icon } from "@/views/components/Icon";
 import { Portrait } from "@/views/components/Portrait";
 import { Price } from "@/views/components/Price";
-import { TopicPicture } from "@/views/components/TopicPicture";
 
 type Instructor = ReturnType<typeof PageController.instructors>[number];
 
@@ -52,12 +52,12 @@ export function InstructorsView({ instructors }: { instructors: Instructor[] }) 
   return (
     <>
       <section className="p-2 md:p-2.5">
-        <div className="on-dark overflow-hidden rounded-[1.75rem] bg-ink text-white">
+        <div className="overflow-hidden rounded-[1.75rem] bg-[#ffe4db]">
           <div className="shell-framed pt-28 lg:pt-32">
             <Headline as="h1" size="page">
               Meet your instructors
             </Headline>
-            <p className="mt-4 max-w-[46ch] text-left text-lg leading-snug text-white/80 lg:text-xl">
+            <p className="mt-4 max-w-[46ch] text-left text-lg leading-snug text-ink/80 lg:text-xl">
               Five coaches teach on HASforall, led by the academy&rsquo;s founder, Dr. Poorani.
             </p>
             <ul className="mt-10 grid grid-cols-5 items-end gap-1.5 sm:gap-3 lg:mt-14 lg:gap-4">
@@ -115,7 +115,7 @@ export function InstructorsView({ instructors }: { instructors: Instructor[] }) 
         ))}
       </ul>
 
-      <section className="inset-panel my-16 overflow-hidden rounded-[1.75rem] bg-[#dddfe1] md:my-24 md:grid md:grid-cols-[1.2fr_1fr] md:items-center" aria-labelledby="teach">
+      <section className="inset-panel my-16 overflow-hidden rounded-[1.75rem] bg-[#faeac0] md:my-24 md:grid md:grid-cols-[1.2fr_1fr] md:items-center" aria-labelledby="teach">
         <div className="px-6 py-10 lg:px-10 lg:py-14">
           <Headline id="teach" size="item">
             Teach on HASforall
@@ -126,7 +126,7 @@ export function InstructorsView({ instructors }: { instructors: Instructor[] }) 
           </ButtonLink>
         </div>
         <div className="relative h-56 md:h-full md:min-h-72 md:[mask-image:linear-gradient(90deg,transparent,black_25%)] max-md:[mask-image:linear-gradient(transparent,black_25%)]">
-          <TopicPicture id="teach" sizes="(min-width: 768px) 40vw, 100vw" className="object-[50%_64%]" />
+          <Image src="/services/academy.webp" alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
         </div>
       </section>
     </>
