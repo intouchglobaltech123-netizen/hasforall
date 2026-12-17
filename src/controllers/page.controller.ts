@@ -20,8 +20,6 @@ export const PageController = {
     InstructorModel.all().map((instructor) => ({
       ...instructor,
       courses: InstructorModel.courses(instructor.name),
-      /** For someone with many courses: the first few, in the order of the courses page. */
-      topCourses: CourseModel.query({ instructor: instructor.name }).slice(0, 4),
     })),
 
   about: () => ({

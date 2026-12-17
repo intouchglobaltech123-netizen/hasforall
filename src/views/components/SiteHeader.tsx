@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { LayoutData } from "@/controllers/layout.controller";
 import { plural } from "@/lib/format";
+import { AccountModel } from "@/models/account.model";
 import { site } from "@/models/site.model";
 import { HomeLink } from "./HomeLink";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
+import { useAccount } from "./useAccount";
 
 const links = [
   { href: "/programme-2026", label: "2026 programme" },
@@ -38,6 +40,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
     setLastPath(pathname);
     setPicked(null);
   }
+  const account = useAccount();
   const header = useRef<HTMLElement>(null);
   const coursesButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
@@ -96,7 +99,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
       ? "/"
       : isCurrent("/courses") || isCurrent("/bundles")
         ? "/courses"
-        : links.find((link) => isCurrent(link.href))?.href;
+        : (links.find((link) => isCurrent(link.href))?.href ?? pathname);
   /** Only one item is lit at a time: the open menu, then the item just clicked, then the page itself. */
   const lit = menu === "courses" ? "/courses" : (picked ?? current);
   const mark = (key: string) => ({ "data-on": lit === key || undefined, "aria-current": current === key ? ("page" as const) : undefined });
@@ -154,12 +157,24 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
         </nav>
 
         <div className={`${pill} hidden h-12 gap-0.5 px-1.5 max-lg:h-11 max-lg:px-1 nav:flex nav:justify-self-end`}>
-          <a href={site.login} className={item}>
-            Log in
-          </a>
-          <a href={site.signUp} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] min-[84rem]:px-4 min-[84rem]:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
-            Sign up
-          </a>
+          {account ? (
+            <Link href="/account" onClick={() => pick("/account")} {...mark("/account")} className={`${item} gap-2`}>
+              <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-sky text-[0.8125rem] font-semibold text-blue-deep">
+                {account.name[0].toUpperCase()}
+              </span>
+              <span className="max-w-28 truncate max-lg:max-w-20">{account.name.split(" ")[0]}</span>
+              <span className="sr-only">, your account</span>
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" onClick={() => pick("/login")} {...mark("/login")} className={`${item} data-on:bg-ink/[0.07]! data-on:text-ink!`}>
+                Log in
+              </Link>
+              <Link href="/signup" onClick={() => pick("/signup")} aria-current={current === "/signup" ? "page" : undefined} className="flex h-9 items-center whitespace-nowrap rounded-full bg-blue px-2.5 text-[0.8125rem] min-[50rem]:px-3 font-semibold min-[58.5rem]:text-[0.875rem] min-[84rem]:px-4 min-[84rem]:text-[0.9375rem] text-white transition-colors hover:bg-blue-deep">
+                Sign up
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -300,12 +315,25 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
             <span className="text-white/80 max-[22.5rem]:hidden">{site.hours}</span>
           </a>
           <div className="mt-2.5 grid grid-cols-2 gap-3 [@media(max-height:480px)]:mt-0">
-            <a href={site.login} className="flex h-12 items-center justify-center rounded-full border border-white/60 font-semibold">
-              Log in
-            </a>
-            <a href={site.signUp} className="flex h-12 items-center justify-center rounded-full bg-white font-semibold text-ink">
-              Sign up
-            </a>
+            {account ? (
+              <>
+                <Link href="/account" onClick={close} className="flex h-12 items-center justify-center rounded-full bg-white font-semibold text-ink">
+                  Your account
+                </Link>
+                <button type="button" onClick={AccountModel.logOut} className="flex h-12 items-center justify-center rounded-full border border-white/60 font-semibold">
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" onClick={close} className="flex h-12 items-center justify-center rounded-full border border-white/60 font-semibold">
+                  Log in
+                </Link>
+                <Link href="/signup" onClick={close} className="flex h-12 items-center justify-center rounded-full bg-white font-semibold text-ink">
+                  Sign up
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </nav>

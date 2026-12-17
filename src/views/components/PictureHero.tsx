@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Headline } from "./Headline";
 
 /** A framed, full-width opening with a rendered picture behind the words. On an upright tablet the picture sits below them. */
-export function PictureHero({ title, picture, actions, children }: { title: string; picture: "about" | "products" | "services"; actions?: ReactNode; children: ReactNode }) {
+export function PictureHero({ title, picture, children }: { title: string; picture: "products"; children: ReactNode }) {
   return (
     <section className="p-2 md:p-2.5">
       <div className="relative flex min-h-[min(64rem,calc(100svh-1.25rem))] flex-col overflow-hidden rounded-[1.75rem] sm:tall:min-h-0 sm:tall:rounded-none">
@@ -16,7 +16,6 @@ export function PictureHero({ title, picture, actions, children }: { title: stri
             {title}
           </Headline>
           <div className="mt-5 max-w-[34ch] wide:max-w-[min(34ch,32vw)] text-lg leading-snug lg:text-xl">{children}</div>
-          {actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}
         </div>
       </div>
     </section>
