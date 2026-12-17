@@ -3,6 +3,7 @@ import "@fontsource-variable/mona-sans";
 import "./globals.css";
 import { LayoutController } from "@/controllers/layout.controller";
 import { site } from "@/models/site.model";
+import { CardTilt } from "@/views/components/CardTilt";
 import { LoadingScreen } from "@/views/components/LoadingScreen";
 import { SiteFooter } from "@/views/components/SiteFooter";
 import { SiteHeader } from "@/views/components/SiteHeader";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <CardTilt />
       </body>
     </html>
   );

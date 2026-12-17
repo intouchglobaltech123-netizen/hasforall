@@ -32,6 +32,7 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
             <section
               key={group.id}
               id={group.id}
+              data-tilt
               aria-labelledby={`${group.id}-title`}
               className={`flex flex-col overflow-hidden rounded-[1.75rem] ${dark ? "on-dark text-white" : ""}`}
               style={{ backgroundColor: colour }}
@@ -79,6 +80,7 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
             return (
               <article
                 key={session.title}
+                data-tilt
                 className={`flex flex-col overflow-hidden rounded-[1.75rem] bg-mist ${across ? "md:col-span-2 md:grid md:grid-cols-2 md:gap-x-3" : ""}`}
               >
                 <div className={`relative h-56 shrink-0 lg:h-64 ${across ? "md:h-auto lg:h-auto" : ""}`}>

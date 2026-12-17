@@ -5,6 +5,7 @@ import type { HomeData } from "@/controllers/home.controller";
 import { plural } from "@/lib/format";
 import { ButtonLink } from "@/views/components/Button";
 import { CourseTile } from "@/views/components/CourseTile";
+import { ExploreCards } from "@/views/components/ExploreCards";
 import { Headline } from "@/views/components/Headline";
 import { Hero } from "@/views/components/Hero";
 import { Icon } from "@/views/components/Icon";
@@ -12,20 +13,8 @@ import { Portrait } from "@/views/components/Portrait";
 import { Price } from "@/views/components/Price";
 import { ReviewList } from "@/views/components/ReviewList";
 import { Shelf } from "@/views/components/Shelf";
-import { TopicPicture, wideTopics } from "@/views/components/TopicPicture";
+import { TopicPicture } from "@/views/components/TopicPicture";
 import { YearJourney } from "@/views/components/YearJourney";
-
-/** Where each subject sits in the grid of pictures, in the order of the topics. */
-const tileShapes = [
-  "col-span-2",
-  "",
-  "",
-  "",
-  "",
-  "col-span-2",
-  "md:col-start-4 md:row-span-2 md:row-start-1",
-  "",
-];
 
 export function HomeView({ parts, topics, courseCount, picks, latest, reviews, reviewCount, challenges, trainerCourses, instructors }: HomeData) {
   const [trainTheTrainer, ...otherTrainerCourses] = trainerCourses;
@@ -34,39 +23,25 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
       <Hero courseCount={courseCount} topics={topics.map(({ id, name }) => ({ id, name }))} />
       <YearJourney parts={parts} />
 
-      <section className="pb-2.5 pt-24 md:pt-36" aria-labelledby="topics">
-        <div className="shell">
-          <Headline id="topics">
-            Choose what you want to work on
-          </Headline>
-        </div>
-        <ul className="inset-panel mt-10 grid grid-flow-dense auto-rows-[13.5rem] grid-cols-2 gap-2 sm:auto-rows-[19rem] md:mt-14 md:auto-rows-[clamp(11.5rem,22vw,16.5rem)] md:grid-cols-4 md:gap-2.5 2xl:auto-rows-[20rem]">
-          {topics.map((topic, index) => (
-            <li key={topic.id} className={`grow-in ${tileShapes[index]}`}>
-              <Link
-                href={`/courses?topic=${topic.id}`}
-                className={`group relative block size-full overflow-hidden rounded-[1.75rem] ${topic.id === "work" ? "on-dark text-white" : "text-ink"}`}
-              >
-                <TopicPicture
-                  id={topic.id}
-                  wide={wideTopics.includes(topic.id)}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-bottom transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
-                />
-                <span className="absolute inset-4 flex flex-col justify-between sm:inset-6 md:inset-4 lg:inset-6">
-                  <span className="max-w-[12ch] text-xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[1.75rem] md:text-lg lg:text-2xl 2xl:text-[1.75rem]">{topic.name}</span>
-                  <span className="text-[0.9375rem] font-medium leading-tight sm:text-base">{plural(topic.count, "course")}</span>
+      <section className="shell pt-24 md:pt-36" aria-labelledby="topics">
+        <Headline id="topics">Choose what you want to work on</Headline>
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-7 md:mt-14 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-10">
+          {topics.map((topic) => (
+            <li key={topic.id}>
+              <Link href={`/courses?topic=${topic.id}`} data-tilt className="group block">
+                <span data-tilt-face className="relative block aspect-[4/3] overflow-hidden rounded-3xl bg-mist">
+                  <TopicPicture id={topic.id} sizes="(min-width: 1024px) 25vw, 50vw" className="object-[50%_64%]" />
                 </span>
+                <span className="mt-4 block text-lg font-semibold leading-tight tracking-[-0.03em] group-hover:text-blue sm:text-[1.375rem]">{topic.name}</span>
+                <span className="mt-1.5 block text-left leading-snug text-ink-soft max-sm:hidden">{topic.summary}</span>
+                <span className="mt-1.5 block text-base font-semibold leading-snug">{plural(topic.count, "course")}</span>
               </Link>
             </li>
           ))}
-          <li className="grow-in max-md:col-span-2">
-            <Link href="/courses" className="on-dark group flex size-full flex-col justify-between rounded-[1.75rem] bg-ink p-5 text-white transition-colors hover:bg-blue sm:p-6 md:p-4 lg:p-6">
-              <span className="text-7xl font-semibold leading-none tracking-[-0.05em] sm:text-8xl md:text-6xl lg:text-8xl">{courseCount}</span>
-              <span className="text-xl font-semibold leading-tight tracking-[-0.02em]">See every course</span>
-            </Link>
-          </li>
         </ul>
+        <ButtonLink href="/courses" className="mt-10 max-sm:w-full">
+          See all {courseCount} courses
+        </ButtonLink>
       </section>
 
       <section className="py-24 md:py-36" aria-labelledby="picks">
@@ -82,6 +57,11 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
             </li>
           ))}
         </Shelf>
+      </section>
+
+      <section className="shell pb-24 md:pb-36" aria-labelledby="explore">
+        <Headline id="explore">There is more than courses</Headline>
+        <ExploreCards className="mt-10 md:mt-14" />
       </section>
 
       <section className="on-dark inset-panel overflow-hidden rounded-[1.75rem] bg-ink text-white lg:grid lg:grid-cols-2" aria-labelledby="trainer">
@@ -141,6 +121,7 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
             <li key={course.id} className="max-md:last:odd:col-span-2">
               <Link
                 href={`/courses/${course.slug}`}
+                data-tilt
                 className="group flex h-full min-h-32 flex-col justify-between gap-5 rounded-[1.25rem] bg-white p-4 transition-colors hover:bg-ink hover:text-white"
               >
                 <span className="text-[1.0625rem] font-semibold leading-[1.15] tracking-[-0.02em] 2xl:text-xl 2xl:leading-[1.15]">{course.title}</span>
@@ -198,8 +179,10 @@ export function HomeView({ parts, topics, courseCount, picks, latest, reviews, r
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:mt-14 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-4">
           {instructors.map((person) => (
-            <li key={person.name}>
-              <Portrait name={person.name} photo={person.photo} />
+            <li key={person.name} data-tilt>
+              <div data-tilt-face className="rounded-3xl">
+                <Portrait name={person.name} photo={person.photo} />
+              </div>
               <h3 className="mt-4 text-xl">{person.name}</h3>
               <p className="mt-1 text-base leading-snug text-ink-soft text-left">{person.role}</p>
             </li>

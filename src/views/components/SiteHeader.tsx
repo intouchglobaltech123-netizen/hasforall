@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import type { LayoutData, NavTopic } from "@/controllers/layout.controller";
-import { formatPrice, plural } from "@/lib/format";
+import type { LayoutData } from "@/controllers/layout.controller";
+import { plural } from "@/lib/format";
 import { site } from "@/models/site.model";
 import { HomeLink } from "./HomeLink";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
-import { TopicPicture } from "./TopicPicture";
 
 const links = [
   { href: "/#year", label: "2026 programme" },
@@ -22,28 +21,28 @@ const links = [
 const mobileLinks = [links[0], { href: "/bundles", label: "Bundles" }, ...links.slice(1)];
 const row = "flex min-h-[3.375rem] w-full items-center justify-between gap-4 py-2 text-left font-display text-[1.375rem] font-semibold leading-tight";
 
-/** The subject's picture, small. */
-function TopicThumb({ topic }: { topic: NavTopic }) {
-  return (
-    <span className="relative block size-12 shrink-0 overflow-hidden rounded-2xl bg-mist">
-      <TopicPicture id={topic.id} sizes="3rem" className="scale-125" />
-    </span>
-  );
-}
-
 /** The glass behind each piece, so it stays readable over pictures and text. */
 const pill =
   "pointer-events-auto items-center rounded-full bg-white/85 shadow-[0_8px_30px_-12px_rgb(11_16_32/0.35)] ring-1 ring-ink/[0.06] backdrop-blur-xl backdrop-saturate-150";
 
 type OpenMenu = { page: string; name: "courses" | "mobile" } | null;
 
-export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
+export function SiteHeader({ topics, courseCount }: LayoutData) {
   const pathname = usePathname();
   const [opened, setOpened] = useState<OpenMenu>(null);
   const [topicsOpen, setTopicsOpen] = useState(false);
+  const [onYear, setOnYear] = useState(false);
+  // What was just clicked, so that it lights up before its page has loaded.
+  const [picked, setPicked] = useState<string | null>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setPicked(null);
+  }
   const header = useRef<HTMLElement>(null);
   const coursesButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
+  const arriving = useRef<ReturnType<typeof setTimeout>>(undefined);
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A menu belongs to the page it was opened on, so moving to another page closes it.
@@ -53,6 +52,13 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
     setOpened(name && { page: pathname, name });
   };
   const close = () => show(null);
+  const pick = (key: string) => {
+    close();
+    setPicked(key);
+    clearTimeout(arriving.current);
+    // On this same page there is only the scroll to wait for; after it, the place in view decides.
+    if (key.split("#")[0] === pathname) arriving.current = setTimeout(() => setPicked(null), 1300);
+  };
   /** On the courses page the search box is already there; elsewhere it takes the cursor when the page opens. */
   const openSearch = () => {
     close();
@@ -81,6 +87,15 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
     };
   }, [menu]);
 
+  // The 2026 programme is a part of the home page.
+  useEffect(() => {
+    const year = pathname === "/" && document.getElementById("year");
+    if (!year) return;
+    const watch = new IntersectionObserver(([entry]) => setOnYear(entry.isIntersecting), { rootMargin: "-40% 0px -59% 0px" });
+    watch.observe(year);
+    return () => watch.disconnect();
+  }, [pathname]);
+
   const hover = {
     onPointerEnter: (event: PointerEvent) => event.pointerType === "mouse" && show("courses"),
     onPointerLeave: (event: PointerEvent) => {
@@ -90,8 +105,19 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
     },
   };
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const current =
+    pathname === "/"
+      ? onYear
+        ? "/#year"
+        : "/"
+      : isCurrent("/courses") || isCurrent("/bundles")
+        ? "/courses"
+        : links.find((link) => isCurrent(link.href))?.href;
+  /** Only one item is lit at a time: the open menu, then the item just clicked, then the page itself. */
+  const lit = menu === "courses" ? "/courses" : (picked ?? current);
+  const mark = (key: string) => ({ "data-on": lit === key || undefined, "aria-current": current === key ? ("page" as const) : undefined });
   const item =
-    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] min-[84rem]:px-3 min-[84rem]:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] aria-[current=page]:bg-ink/[0.07] aria-expanded:bg-ink/[0.06]";
+    "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] min-[84rem]:px-3 min-[84rem]:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] data-on:bg-blue data-on:text-white";
 
   return (
     <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3.5 md:px-5 md:pt-5 lg:px-7 min-[80rem]:px-[var(--side)]">
@@ -109,7 +135,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
         </HomeLink>
 
         <nav aria-label="Main" className={`${pill} hidden h-12 px-1.5 max-lg:h-11 max-lg:px-1 nav:flex`}>
-          <HomeLink onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={item}>
+          <HomeLink onClick={() => pick("/")} {...mark("/")} className={item}>
             Home
           </HomeLink>
           <div {...hover}>
@@ -118,7 +144,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
               type="button"
               aria-expanded={menu === "courses"}
               aria-controls="courses-menu"
-              aria-current={isCurrent("/courses") ? "page" : undefined}
+              {...mark("/courses")}
               onClick={(event) => {
                 // A mouse has already opened it by pointing; keyboards and touch toggle it.
                 const byMouse = event.detail > 0 && window.matchMedia("(hover: hover)").matches;
@@ -131,7 +157,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
             </button>
           </div>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={close} aria-current={isCurrent(link.href) ? "page" : undefined} className={item}>
+            <Link key={link.href} href={link.href} onClick={() => pick(link.href)} {...mark(link.href)} className={item}>
               {link.href === "/#year" ? (
                 <span>
                   2026<span className="max-[58.5rem]:sr-only"> programme</span>
@@ -169,43 +195,38 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
       </div>
 
       {/* Courses, on tablets and computers */}
-      <div id="courses-menu" hidden={menu !== "courses"} {...hover} className="pointer-events-auto mx-auto max-w-[62rem] pt-2 max-nav:hidden">
+      <div id="courses-menu" hidden={menu !== "courses"} {...hover} className="pointer-events-auto mx-auto max-w-[42rem] pt-2 max-nav:hidden">
         <div className="menu-panel rounded-[1.75rem] bg-white p-3 shadow-[0_24px_60px_-12px_rgb(14_27_54/0.4)] ring-1 ring-ink/10">
-          <ul className="grid grid-cols-4 gap-2">
+          <ul className="grid grid-cols-2 gap-x-3">
             {topics.map((topic) => (
               <li key={topic.id}>
-                <Link href={`/courses?topic=${topic.id}`} onClick={close} className="group block rounded-[1.25rem] p-1.5 pb-2.5 transition-colors hover:bg-mist">
-                  <span className="relative block h-24 overflow-hidden rounded-2xl bg-mist lg:h-28">
-                    <TopicPicture id={topic.id} sizes="15rem" className="object-[50%_62%] transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                <Link
+                  href={`/courses?topic=${topic.id}`}
+                  onClick={close}
+                  className="flex min-h-12 items-center justify-between gap-4 rounded-2xl px-4 py-2 leading-tight transition-colors hover:bg-sky hover:text-blue-deep"
+                >
+                  <span className="text-base font-semibold tracking-[-0.02em]">{topic.name}</span>
+                  <span className="text-[0.9375rem] text-ink-soft">
+                    {topic.count}
+                    <span className="sr-only"> courses</span>
                   </span>
-                  <span className="mt-2 block px-1.5 text-[0.9375rem] font-semibold leading-tight tracking-[-0.02em] max-lg:text-[0.875rem]">{topic.name}</span>
-                  <span className="mt-0.5 block px-1.5 text-[0.8125rem] leading-tight text-ink-soft">{plural(topic.count, "course")}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex items-center justify-between gap-3 rounded-[1.25rem] bg-mist p-2 text-[0.9375rem] font-semibold max-lg:text-[0.8125rem]">
-            <span className="flex items-center gap-1">
-              <Link href="/courses" onClick={close} className="flex h-10 items-center whitespace-nowrap rounded-full bg-blue px-4 text-white transition-colors hover:bg-blue-deep">
-                See all {courseCount} courses
-              </Link>
-              {[
-                ["Bundles", "/bundles"],
-                ["Free", "/courses?price=free"],
-                ["In Tamil", "/courses?language=Tamil"],
-              ].map(([label, href]) => (
-                <Link key={href} href={href} onClick={close} className="flex h-10 items-center whitespace-nowrap rounded-full px-3 transition-colors hover:bg-white lg:px-4">
-                  {label}
-                </Link>
-              ))}
-            </span>
-            <Link href={`/courses/${featured.slug}`} onClick={close} className="group flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 transition-colors hover:bg-white">
-              {featured.title}
-              <span className="font-medium text-ink-soft max-lg:hidden">
-                {plural(featured.lessons, "lesson")}, {formatPrice(featured.price)}
-              </span>
-              <Icon name="chevron" className="size-3.5 -rotate-90 transition-transform motion-safe:group-hover:translate-x-0.5" />
+          <div className="mt-2 flex items-center gap-1 rounded-[1.25rem] bg-mist p-2 text-[0.9375rem] font-semibold">
+            <Link href="/courses" onClick={close} className="mr-auto flex h-10 items-center whitespace-nowrap rounded-full bg-blue px-4 text-white transition-colors hover:bg-blue-deep">
+              See all {courseCount} courses
             </Link>
+            {[
+              ["Bundles", "/bundles"],
+              ["Free", "/courses?price=free"],
+              ["In Tamil", "/courses?language=Tamil"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} onClick={close} className="flex h-10 items-center whitespace-nowrap rounded-full px-4 transition-colors hover:bg-white">
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -229,7 +250,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
 
           <ul className="mt-3 divide-y divide-line">
             <li>
-              <HomeLink onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={`${row} aria-[current=page]:text-blue`}>
+              <HomeLink onClick={close} {...mark("/")} className={`${row} data-on:text-blue`}>
                 Home
                 <Icon name="chevron" className="size-5 -rotate-90 text-ink-soft" />
               </HomeLink>
@@ -240,7 +261,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
                 aria-expanded={topicsOpen}
                 aria-controls="mobile-topics"
                 onClick={() => setTopicsOpen(!topicsOpen)}
-                className={`${row} ${isCurrent("/courses") ? "text-blue" : ""}`}
+                className={`${row} ${current === "/courses" ? "text-blue" : ""}`}
               >
                 Courses
                 <Icon name="chevron" className={`size-5 text-ink-soft transition-transform duration-200 ${topicsOpen ? "rotate-180" : ""}`} />
@@ -254,12 +275,9 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
                   <ul className="grid gap-x-4 xs:grid-cols-2">
                     {topics.map((topic) => (
                       <li key={topic.id}>
-                        <Link href={`/courses?topic=${topic.id}`} onClick={close} className="flex min-h-16 items-center gap-3.5 rounded-2xl py-1.5 active:bg-mist">
-                          <TopicThumb topic={topic} />
-                          <span className="leading-tight">
-                            <span className="block font-semibold">{topic.name}</span>
-                            <span className="block text-base text-ink-soft">{plural(topic.count, "course")}</span>
-                          </span>
+                        <Link href={`/courses?topic=${topic.id}`} onClick={close} className="flex min-h-12 items-center justify-between gap-4 rounded-2xl py-2 leading-tight active:text-blue">
+                          <span className="font-semibold">{topic.name}</span>
+                          <span className="whitespace-nowrap text-base text-ink-soft">{plural(topic.count, "course")}</span>
                         </Link>
                       </li>
                     ))}
@@ -280,7 +298,7 @@ export function SiteHeader({ topics, featured, courseCount }: LayoutData) {
             </li>
             {mobileLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={close} aria-current={isCurrent(link.href) ? "page" : undefined} className={`${row} aria-[current=page]:text-blue`}>
+                <Link href={link.href} onClick={close} {...mark(link.href)} className={`${row} data-on:text-blue`}>
                   {link.label}
                   <Icon name="chevron" className="size-5 -rotate-90 text-ink-soft" />
                 </Link>

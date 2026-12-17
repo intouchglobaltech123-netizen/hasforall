@@ -28,7 +28,7 @@ export function ContactView({ canDeliver, startingMessage }: ReturnType<typeof P
         </section>
 
         {/* The card carries on the backdrop of the picture at its foot. */}
-        <section className="flex flex-col overflow-hidden rounded-[1.75rem] bg-[#6a96f3]" aria-labelledby="reach">
+        <section data-tilt className="flex flex-col overflow-hidden rounded-[1.75rem] bg-[#6a96f3]" aria-labelledby="reach">
           <div className="p-5 pb-0 sm:p-8 sm:pb-0 md:max-lg:p-6 md:max-lg:pb-0 xl:p-10 xl:pb-0">
             <Headline id="reach" size="small">
               Call, write or visit

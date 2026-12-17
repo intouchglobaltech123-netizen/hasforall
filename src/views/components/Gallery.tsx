@@ -11,7 +11,7 @@ export function Gallery({ photos }: { photos: string[] }) {
   return (
     <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
       {shown.map((photo) => (
-        <li key={photo} className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sky">
+        <li key={photo} data-tilt className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sky">
           <Image
             src={photo}
             alt="People at one of the academy's trainings"

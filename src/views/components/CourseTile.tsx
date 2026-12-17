@@ -6,8 +6,8 @@ import { Price } from "./Price";
 
 export function CourseTile({ course, heading: Heading = "h2" }: { course: Course; heading?: "h2" | "h3" }) {
   return (
-    <article className="book-link relative flex flex-col">
-      <div className="rounded-3xl bg-mist px-[16%] py-[11%]">
+    <article data-tilt className="book-link relative flex flex-col">
+      <div data-tilt-face className="rounded-3xl bg-mist px-[16%] py-[11%]">
         <Book course={course} />
       </div>
       <Heading className="mt-4 text-xl leading-tight sm:text-[1.375rem]">

@@ -6,7 +6,6 @@ export type NavTopic = { id: TopicId; name: string; summary: string; count: numb
 /** What the header and footer show on every page. */
 export const LayoutController = {
   index() {
-    const featured = CourseModel.find(1)!;
     return {
       courseCount: CourseModel.count(),
       topics: TopicModel.all().map(
@@ -17,7 +16,6 @@ export const LayoutController = {
           count: CourseModel.byTopic(topic.id).length,
         }),
       ),
-      featured: { title: featured.title, slug: featured.slug, price: featured.price, lessons: featured.lessons },
     };
   },
 };

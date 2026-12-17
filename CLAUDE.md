@@ -34,6 +34,9 @@ To add a page: model (if it needs data), controller method, view in `src/views/p
   - `public/topics`: one picture for each subject. `public/scenes`: bundles, products and About.
 - Every course is a book with the academy's own course picture on the cover (`course-pictures.json`, files on hasforall.com); the owner asked for the real pictures. The topic gives the cover colour, and the pattern (`coverArt.ts`) is shown only when there is no picture; thickness comes from its number of lessons.
 - The logo is the academy's own file (`Logo.tsx`), smiling face included; never redraw it. Always on a light background.
+- The Courses menu is a plain list of subjects with their counts; the owner asked for no pictures in it. One menu item at a time is lit in blue (`lit` in `SiteHeader`): what was just clicked, or the page or section in view.
+- Cards marked `data-tilt` lean towards the pointer or the pressing finger (`CardTilt.tsx`). Mark new cards too; a `data-tilt-face` inside limits it to one part.
+- The subjects on the home page are eight equal cards (an uneven mosaic looked messy to the owner). Review cards are all one size. `ExploreCards` leads to each page that the home page does not cover; add a card there for a new page.
 - The courses page is a list, one course per row (`CourseRow`): book, details, saving and price, like a shop. The owner asked for this. Home and "You could also take" use `CourseTile`.
 - Every heading stays on one line: use `Headline` (it fits the type size to the space), never a fixed size or a `max-w-[..ch]` on a heading. Only the three picture openings stack their title on phones.
 - The hero has a glass course finder on the empty wall, the academy figures beside the books and drifting dust. The owner found the bare picture plain; keep text in it left-aligned, not justified.
