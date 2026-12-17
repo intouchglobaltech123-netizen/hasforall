@@ -20,6 +20,8 @@ export const PageController = {
     InstructorModel.all().map((instructor) => ({
       ...instructor,
       courses: InstructorModel.courses(instructor.name),
+      /** For someone with many courses: the first few, in the order of the courses page. */
+      topCourses: CourseModel.query({ instructor: instructor.name }).slice(0, 4),
     })),
 
   about: () => ({
@@ -37,13 +39,16 @@ export const PageController = {
   policy: (slug: string) => PolicyModel.find(slug) ?? null,
   policySlugs: () => PolicyModel.all().map(({ slug }) => ({ slug })),
 
-  contact: (courseSlug?: string) => {
+  contact: ({ course: courseSlug, programme }: { course?: string; programme?: string } = {}) => {
+    const group = programme ? ServiceModel.findGroup(programme) : undefined;
     const course = courseSlug ? CourseModel.findBySlug(courseSlug) : undefined;
     return {
       canDeliver: EnquiryModel.canDeliver(),
       startingMessage: course
         ? `I would like to know more about ${[course.title, course.subtitle].filter(Boolean).join(", ")}.`
-        : "",
+        : group
+          ? `I would like to know more about the programmes for: ${group.title}.`
+          : "",
     };
   },
 };

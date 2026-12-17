@@ -12,12 +12,12 @@ export function Portrait({ name, photo, className = "" }: { name: string; photo:
     .map((part) => part[0])
     .join("");
   return (
-    <div className={`relative grid aspect-square place-items-center overflow-hidden rounded-3xl bg-sky text-ink ${className}`}>
+    <div className={`relative grid aspect-[4/5] place-items-center overflow-hidden rounded-3xl bg-sky text-ink ${className}`}>
       <span aria-hidden="true" className="font-display text-5xl font-semibold">
         {initials}
       </span>
       {!failed && (
-        <Image src={photo} alt={name} fill sizes="(min-width: 1024px) 16rem, 50vw" className="object-cover text-transparent" onError={() => setFailed(true)} />
+        <Image src={photo} alt={name} fill sizes="(min-width: 1024px) 22rem, 50vw" className="object-cover object-top text-transparent" onError={() => setFailed(true)} />
       )}
     </div>
   );

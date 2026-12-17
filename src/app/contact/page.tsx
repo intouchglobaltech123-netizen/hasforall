@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Page({ searchParams }: PageProps<"/contact">) {
-  const { course } = await searchParams;
-  return <ContactView {...PageController.contact(typeof course === "string" ? course : undefined)} />;
+  const { course, programme } = await searchParams;
+  const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
+  return <ContactView {...PageController.contact({ course: one(course), programme: one(programme) })} />;
 }

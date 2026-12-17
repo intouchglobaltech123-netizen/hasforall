@@ -74,5 +74,6 @@ const sessions: Session[] = [
 
 export const ServiceModel = {
   programmeGroups: () => programmeGroups,
+  findGroup: (id: string) => programmeGroups.find((group) => group.id === id),
   sessions: () => sessions,
 };

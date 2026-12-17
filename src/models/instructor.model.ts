@@ -14,7 +14,7 @@ export type Instructor = InstructorRecord & { courseCount: number };
 const profile = (id: number) => `https://www.hasforall.com/home/instructor_page/${id}`;
 
 const photo = (file: string) =>
-  `https://www.hasforall.com/uploads/user_image/optimized/${file}.jpg`;
+  `https://www.hasforall.com/uploads/user_image/${file}.jpg`;
 
 const records: InstructorRecord[] = [
   {
