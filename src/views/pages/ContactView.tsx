@@ -4,57 +4,58 @@ import { site } from "@/models/site.model";
 import { EnquiryForm } from "@/views/components/EnquiryForm";
 import { Headline } from "@/views/components/Headline";
 import { Icon } from "@/views/components/Icon";
+import { lightGlass } from "@/views/components/SceneHero";
 
 export function ContactView({ canDeliver, startingMessage }: ReturnType<typeof PageController.contact>) {
   const details = [
     { icon: "phone", label: "Call", text: site.phone, href: site.phoneHref },
-    { icon: "mail", label: "Email", text: site.email, href: `mailto:${site.email}` },
     { icon: "clock", label: "Office hours", text: site.hours },
+    { icon: "mail", label: "Email", text: site.email, href: `mailto:${site.email}` },
     { icon: "pin", label: "Visit", text: site.address.join(", "), href: site.mapUrl },
   ] as const;
   return (
-    <div className="grid gap-2 p-2 pb-12 md:min-h-[calc(100svh-1.25rem)] md:grid-cols-2 md:p-2.5 md:pb-16">
-      {/* The card carries on the backdrop of the picture at its foot. */}
-      <section className="flex flex-col overflow-hidden rounded-[1.75rem] bg-[#d1fae6]" aria-labelledby="contact">
-        <div className="px-[calc(var(--side)-0.5rem)] pt-28 md:px-8 lg:pl-[calc(var(--side)-0.625rem)] lg:pr-10 lg:pt-32">
-          <Headline as="h1" id="contact" size="page">
-            Contact
-          </Headline>
-          <address className="mt-6 not-italic">
-            <ul>
-              {details.map((detail) => {
-                const body = (
-                  <>
-                    <Icon name={detail.icon} className="mt-0.5 size-5 shrink-0 text-blue" />
-                    <span className="sr-only">{detail.label}: </span>
-                    <span className="min-w-0 font-semibold leading-snug tracking-[-0.015em] wrap-anywhere">{detail.text}</span>
-                  </>
-                );
-                return (
-                  <li key={detail.label}>
-                    {"href" in detail ? (
-                      <a href={detail.href} className="flex items-start gap-3.5 py-2.5 underline-offset-4 hover:underline">
-                        {body}
-                      </a>
-                    ) : (
-                      <div className="flex items-start gap-3.5 py-2.5">{body}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </address>
+    <section className="p-2 pb-12 md:p-2.5 md:pb-16">
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-[#c6f8e4]">
+        <Image src="/scenes/contact.webp" alt="" fill priority sizes="100vw" className="object-cover object-[0%_100%] max-lg:hidden" />
+        <div className="relative grid gap-8 px-2 pb-2 pt-28 sm:px-[calc(var(--side)-0.625rem)] lg:min-h-[min(54rem,calc(100svh-1.25rem))] lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:pb-12 lg:pt-32 xl:grid-cols-[1fr_minmax(0,34rem)]">
+          <div className="max-sm:px-3">
+            <Headline as="h1" size="hero">
+              Contact
+            </Headline>
+            <address className="mt-6 not-italic lg:mt-8">
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {details.map((detail) => {
+                  const body = (
+                    <>
+                      <Icon name={detail.icon} className="size-5 shrink-0 text-blue" />
+                      <span className="sr-only">{detail.label}: </span>
+                      <span className={`min-w-0 font-semibold leading-snug tracking-[-0.02em] wrap-anywhere ${detail.icon === "pin" ? "text-[0.9375rem]" : ""}`}>{detail.text}</span>
+                    </>
+                  );
+                  const tile = `flex h-full items-center gap-3 rounded-3xl px-4 py-3.5 ${lightGlass}`;
+                  return (
+                    <li key={detail.label} className={detail.icon === "pin" || detail.icon === "mail" ? "sm:col-span-2" : ""}>
+                      {"href" in detail ? (
+                        <a href={detail.href} className={`${tile} transition-colors hover:bg-white`}>
+                          {body}
+                        </a>
+                      ) : (
+                        <div className={tile}>{body}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </address>
+          </div>
+          <section className="self-center rounded-[1.75rem] bg-white p-5 shadow-[0_30px_70px_-40px_rgb(11_16_32/0.5)] sm:p-8" aria-labelledby="write">
+            <Headline id="write" size="small" className="mb-5">
+              Send a question
+            </Headline>
+            <EnquiryForm canDeliver={canDeliver} startingMessage={startingMessage} />
+          </section>
         </div>
-        <div className="relative mt-4 aspect-[8/5] md:aspect-auto md:min-h-72 md:flex-1">
-          <Image src="/scenes/contact.webp" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover [mask-image:linear-gradient(transparent,black_25%)]" />
-        </div>
-      </section>
-      <section className="flex flex-col justify-center rounded-[1.75rem] bg-mist px-5 py-10 sm:px-8 md:pt-24 lg:pl-12 lg:pr-[calc(var(--side)-0.625rem)]" aria-labelledby="write">
-        <Headline id="write" size="small" className="mb-5">
-          Send a question
-        </Headline>
-        <EnquiryForm canDeliver={canDeliver} startingMessage={startingMessage} />
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

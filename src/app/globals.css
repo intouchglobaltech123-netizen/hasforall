@@ -414,3 +414,16 @@
   box-shadow: 0 26px 40px -22px rgb(11 16 32 / 0.45);
   transition-duration: 160ms, 300ms, 150ms, 150ms;
 }
+
+/* The words of the person whose panel has just opened. See TeamPanels.tsx. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .team-words {
+    animation: team-words 350ms 380ms both;
+  }
+  @keyframes team-words {
+    from {
+      opacity: 0;
+      transform: translateX(1rem);
+    }
+  }
+}

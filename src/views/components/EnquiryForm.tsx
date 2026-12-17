@@ -78,7 +78,7 @@ export function EnquiryForm({ canDeliver, startingMessage }: { canDeliver: boole
       </div>
       <div>
         <label htmlFor="message" className="text-[0.9375rem] font-semibold">Your question</label>
-        <textarea {...describe("message")} rows={7} defaultValue={startingMessage} className="field mt-1" />
+        <textarea {...describe("message")} rows={5} defaultValue={startingMessage} className="field mt-1" />
         {error("message")}
       </div>
       <div>
