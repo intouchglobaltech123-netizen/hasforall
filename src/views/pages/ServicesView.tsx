@@ -91,7 +91,7 @@ export function ServicesView({ groups, sessions }: ReturnType<typeof PageControl
                     {session.title}
                   </Headline>
                   <p className="mt-2.5 text-lg leading-snug text-ink-soft">{session.summary}</p>
-                  <TickList items={session.points} className="mb-7 mt-5 border-t border-ink/10 pt-5 font-medium" />
+                  <TickList items={session.points} className="mb-7 mt-5 border-t border-ink/10 pt-5 font-medium [--tick:var(--color-sky)]" />
                   <ButtonLink href={session.bookUrl} className="mt-auto w-full">
                     Book on WhatsApp
                   </ButtonLink>

@@ -27,7 +27,8 @@ To add a page: model (if it needs data), controller method, view in `src/views/p
 - The look is modern (2026) and professional. The owner rejected flowers, cartoon figures, and a serif "old" look.
 - Pages are made of large rounded panels (`rounded-[1.75rem]`) with a small gap to the screen edge. Cards use `rounded-3xl`; buttons and chips are pills.
 - Mona Sans everywhere. Headings are large, weight 600, with tight spacing.
-- Colours are in `src/app/globals.css`: ink, blue, sun, sky, mist. Use these names, not new hex values.
+- The page is sky blue (`page`, the owner's choice) with white cards on it. Inside `main`, `bg-mist` is therefore white; see the note in `globals.css`.
+- Colours are in `src/app/globals.css`: ink, blue, sun, page, sky, mist. Use these names, not new hex values.
 - Pictures are rendered in Blender and look like product photos:
   - `public/hero`: the opening film. `wide` has 32 frames, `tall` has 20. Scrolling plays them (`HeroFilm.tsx`).
   - The staircase of 52 books is live 3D (`views/components/YearStairs.tsx`, `views/three/yearStairs.ts`), so it moves smoothly at any scroll position. Its models and soft light were baked in Blender into `views/three/data/stairs.json`. `public/stairs/first.webp` is its opening view, shown until it is ready or when WebGL is missing. The section is one screen until the visitor clicks "Read more"; Closed, the stairs rest on the day in the card. Open, it starts at week 1 and climbs through the six parts as the page goes down. Keep it closed by default: the owner found the open version too long.

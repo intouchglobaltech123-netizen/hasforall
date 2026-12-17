@@ -14,8 +14,10 @@
   --color-ink-soft: #545c70;
   --color-blue: #1f55f0;
   --color-blue-deep: #1440c4;
-  --color-red: #d9431f;
+  --color-red: #c0340f;
   --color-sun: #ffc247;
+  /* Behind every page. The owner chose this sky blue in December 2026; white looked too plain. */
+  --color-page: #dfeafd;
   --color-sky: #e4ecfd;
   --color-mist: #f3f5f9;
   --color-line: #dfe3ea;
@@ -46,7 +48,19 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    @apply bg-page font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+  }
+  /*
+   * On the sky blue page, quiet surfaces (mist) are white, and lines and highlights
+   * (sky) are a step darker than the page. Inside white menus they keep their own values.
+   */
+  main {
+    --color-mist: #fff;
+    --color-sky: #c9dbfb;
+    --color-line: #bdd0f0;
+  }
+  #year {
+    --color-mist: #f3f5f9;
   }
   h1,
   h2,
@@ -329,7 +343,7 @@
     font-weight: 500;
   }
   .pick option:is(:hover, :focus-visible) {
-    background: var(--color-mist);
+    background: rgb(11 16 32 / 0.05);
     outline: none;
   }
   .pick option:checked {

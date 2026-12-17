@@ -67,7 +67,7 @@ export function LoadingScreen() {
   return (
     <div
       role="status"
-      className={`loading-screen fixed inset-0 z-[100] grid place-content-center justify-items-center bg-white ${stage === "done" ? "is-done" : ""}`}
+      className={`loading-screen fixed inset-0 z-[100] grid place-content-center justify-items-center bg-page ${stage === "done" ? "is-done" : ""}`}
     >
       <style>{styles}</style>
       <span className="sr-only">Loading</span>
@@ -92,7 +92,7 @@ export function LoadingScreen() {
         <span className="mt-8">
           <Logo className="h-14" />
         </span>
-        <span className="mt-5 block h-1 w-40 overflow-hidden rounded-full bg-line">
+        <span className="mt-5 block h-1 w-40 overflow-hidden rounded-full bg-white">
           <span className="loading-bar block h-full rounded-full bg-blue" />
         </span>
       </div>
