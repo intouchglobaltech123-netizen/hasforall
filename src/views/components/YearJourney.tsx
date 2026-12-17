@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import type { JourneyPart } from "@/controllers/home.controller";
+import type { JourneyPart } from "@/controllers/programme.controller";
 import { formatPrice } from "@/lib/format";
 import { buttonClass, ButtonLink } from "./Button";
 import { Headline } from "./Headline";
@@ -103,7 +103,7 @@ export function YearJourney({ parts }: { parts: JourneyPart[] }) {
   };
 
   return (
-    <section ref={section} id="year" className="relative mx-2 -scroll-mt-[5.5rem] rounded-[1.75rem] bg-mist [--fade:40svh] md:mx-2.5" style={{ "--tint": PART_TINTS[todaysPart] } as React.CSSProperties} aria-label="The 2026 programme, week by week">
+    <section ref={section} id="year" className="relative mx-2 mt-2 rounded-[1.75rem] bg-mist [--fade:40svh] md:mx-2.5 md:mt-2.5" style={{ "--tint": PART_TINTS[todaysPart] } as React.CSSProperties} aria-label="The 2026 programme, week by week">
       <div className="pointer-events-none absolute inset-0 overflow-clip rounded-[1.75rem]" aria-hidden="true">
         <div ref={glow} className="sticky top-0 h-svh bg-(--tint) transition-colors duration-700 [mask-image:radial-gradient(75%_95%_at_50%_62%,black,transparent)] lg:[mask-image:radial-gradient(62%_105%_at_80%_48%,black,transparent)]" />
       </div>
@@ -133,7 +133,7 @@ export function YearJourney({ parts }: { parts: JourneyPart[] }) {
         <div className="shell-framed flex min-h-svh flex-col justify-between gap-[min(72vw,29svh)] pb-6 pt-28 lg:justify-center lg:gap-10 lg:pb-10 lg:[@media(max-height:800px)]:gap-6 lg:[@media(max-height:800px)]:pt-24">
           <div ref={intro} className="relative">
             <div ref={title}>
-              <Headline>One book for every week of the year</Headline>
+              <Headline as="h1">One book for every week of the year</Headline>
             </div>
             <p className="mt-4 max-w-[42ch] text-lg leading-snug sm:text-xl sm:leading-normal lg:max-w-[46%]">
               The 2026 programme has six parts. Pick a day to see that week&rsquo;s lesson.

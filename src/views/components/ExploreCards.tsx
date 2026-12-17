@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./Icon";
 
-/** One question for each page that the home page does not already cover. The colour continues the picture's backdrop. */
+/** One question for each main page that the home page does not already cover. The colour continues the picture's backdrop. */
 const cards = [
+  { href: "/programme-2026", question: "Want one new lesson for every week?", link: "See the 2026 programme", picture: "/topics/year.webp", colour: "#6b98f2" },
   { href: "/services", question: "Need training for your team or school?", link: "See services", picture: "/topics/work.webp", colour: "#273f6a", dark: true },
   { href: "/bundles", question: "Want three courses for a lower price?", link: "See bundles", picture: "/scenes/bundle-habits.webp", colour: "#b6c8ea" },
   { href: "/products", question: "Want a little spark on your desk every day?", link: "See products", picture: "/scenes/products-wide.webp", at: "94% 100%", colour: "#e1e3e7" },
   { href: "/about", question: "Who is behind the academy?", link: "Read our story", picture: "/scenes/about-wide.webp", at: "97% 100%", colour: "#6b97f3" },
-  { href: "/faq", question: "How long can you keep a course?", link: "Read common questions", picture: "/topics/soul.webp", colour: "#a6a9ef" },
-  { href: "/contact", question: "Not sure where to start?", link: "Ask the academy", picture: "/topics/year.webp", colour: "#6b98f2" },
+  { href: "/contact", question: "Not sure where to start?", link: "Ask the academy", picture: "/topics/soul.webp", colour: "#a6a9ef" },
 ];
 
 export function ExploreCards({ className = "" }: { className?: string }) {

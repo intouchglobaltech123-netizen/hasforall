@@ -158,7 +158,7 @@ export function CourseFilters({ query, topics, categories }: CourseFiltersProps)
         <Menu name="category" label="Category" any="Any category" options={categories.map((name) => [name, name])} value={query.category} />
       </div>
       {active && (
-        <Link href="/courses" scroll={false} className="mt-2 inline-flex h-9 items-center gap-1.5 text-[0.9375rem] font-semibold text-blue underline-offset-4 hover:underline">
+        <Link href="/courses" scroll={false} data-keep-place className="mt-2 inline-flex h-9 items-center gap-1.5 text-[0.9375rem] font-semibold text-blue underline-offset-4 hover:underline">
           <Icon name="close" className="size-3.5" />
           Clear filters
         </Link>

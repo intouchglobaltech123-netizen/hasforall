@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import type { JourneyPart } from "@/controllers/home.controller";
+import type { JourneyPart } from "@/controllers/programme.controller";
 
 const WEEKS = 52;
 

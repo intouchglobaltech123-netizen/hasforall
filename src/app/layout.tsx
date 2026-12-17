@@ -5,6 +5,7 @@ import { LayoutController } from "@/controllers/layout.controller";
 import { site } from "@/models/site.model";
 import { CardTilt } from "@/views/components/CardTilt";
 import { LoadingScreen } from "@/views/components/LoadingScreen";
+import { PageStart } from "@/views/components/PageStart";
 import { SiteFooter } from "@/views/components/SiteFooter";
 import { SiteHeader } from "@/views/components/SiteHeader";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
+        <PageStart />
         <LoadingScreen />
         <SiteHeader {...LayoutController.index()} />
         <main id="main" tabIndex={-1} className="outline-none">

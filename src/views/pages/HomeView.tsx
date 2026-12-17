@@ -14,14 +14,12 @@ import { Price } from "@/views/components/Price";
 import { ReviewList } from "@/views/components/ReviewList";
 import { Shelf } from "@/views/components/Shelf";
 import { TopicPicture } from "@/views/components/TopicPicture";
-import { YearJourney } from "@/views/components/YearJourney";
 
-export function HomeView({ parts, topics, courseCount, picks, latest, reviews, reviewCount, challenges, trainerCourses, instructors }: HomeData) {
+export function HomeView({ topics, courseCount, picks, latest, reviews, reviewCount, challenges, trainerCourses, instructors }: HomeData) {
   const [trainTheTrainer, ...otherTrainerCourses] = trainerCourses;
   return (
     <>
       <Hero courseCount={courseCount} topics={topics.map(({ id, name }) => ({ id, name }))} />
-      <YearJourney parts={parts} />
 
       <section className="shell pt-24 md:pt-36" aria-labelledby="topics">
         <Headline id="topics">Choose what you want to work on</Headline>

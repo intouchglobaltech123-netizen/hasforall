@@ -42,7 +42,7 @@ export function CoursesView({ query, courses, total, nextShow, topics, categorie
             <p className="mb-4 text-ink-soft">
               Showing {courses.length} of {total}
             </p>
-            <Link href={`/courses?${more}`} scroll={false} className={buttonClass("outline")}>
+            <Link href={`/courses?${more}`} scroll={false} data-keep-place className={buttonClass("outline")}>
               Show more courses
             </Link>
           </div>

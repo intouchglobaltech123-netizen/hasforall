@@ -159,7 +159,7 @@ export function Hero({ courseCount, topics }: { courseCount: number; topics: Her
             <ButtonLink href="/courses" variant="light" className={`${sun} lg:shrink-0 lg:whitespace-nowrap max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!`}>
               Browse courses
             </ButtonLink>
-            <ButtonLink href="#year" variant="ink" className="border border-white/30 bg-white/15! backdrop-blur-xl hover:bg-white! hover:text-ink! lg:shrink-0 lg:whitespace-nowrap max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
+            <ButtonLink href="/programme-2026" variant="ink" className="border border-white/30 bg-white/15! backdrop-blur-xl hover:bg-white! hover:text-ink! lg:shrink-0 lg:whitespace-nowrap max-xs:flex-1 max-xs:whitespace-nowrap max-xs:px-2! max-xs:text-base! max-[22.5rem]:text-[0.9375rem]!">
               2026 programme
             </ButtonLink>
           </div>

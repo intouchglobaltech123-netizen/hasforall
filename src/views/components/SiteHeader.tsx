@@ -11,7 +11,7 @@ import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
 const links = [
-  { href: "/#year", label: "2026 programme" },
+  { href: "/programme-2026", label: "2026 programme" },
   { href: "/services", label: "Services" },
   { href: "/instructors", label: "Instructors" },
   { href: "/about", label: "About" },
@@ -31,7 +31,6 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
   const pathname = usePathname();
   const [opened, setOpened] = useState<OpenMenu>(null);
   const [topicsOpen, setTopicsOpen] = useState(false);
-  const [onYear, setOnYear] = useState(false);
   // What was just clicked, so that it lights up before its page has loaded.
   const [picked, setPicked] = useState<string | null>(null);
   const [lastPath, setLastPath] = useState(pathname);
@@ -42,7 +41,6 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
   const header = useRef<HTMLElement>(null);
   const coursesButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
-  const arriving = useRef<ReturnType<typeof setTimeout>>(undefined);
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A menu belongs to the page it was opened on, so moving to another page closes it.
@@ -54,10 +52,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
   const close = () => show(null);
   const pick = (key: string) => {
     close();
-    setPicked(key);
-    clearTimeout(arriving.current);
-    // On this same page there is only the scroll to wait for; after it, the place in view decides.
-    if (key.split("#")[0] === pathname) arriving.current = setTimeout(() => setPicked(null), 1300);
+    if (key !== pathname) setPicked(key);
   };
   /** On the courses page the search box is already there; elsewhere it takes the cursor when the page opens. */
   const openSearch = () => {
@@ -87,15 +82,6 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
     };
   }, [menu]);
 
-  // The 2026 programme is a part of the home page.
-  useEffect(() => {
-    const year = pathname === "/" && document.getElementById("year");
-    if (!year) return;
-    const watch = new IntersectionObserver(([entry]) => setOnYear(entry.isIntersecting), { rootMargin: "-40% 0px -59% 0px" });
-    watch.observe(year);
-    return () => watch.disconnect();
-  }, [pathname]);
-
   const hover = {
     onPointerEnter: (event: PointerEvent) => event.pointerType === "mouse" && show("courses"),
     onPointerLeave: (event: PointerEvent) => {
@@ -107,9 +93,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const current =
     pathname === "/"
-      ? onYear
-        ? "/#year"
-        : "/"
+      ? "/"
       : isCurrent("/courses") || isCurrent("/bundles")
         ? "/courses"
         : links.find((link) => isCurrent(link.href))?.href;
@@ -158,7 +142,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
           </div>
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => pick(link.href)} {...mark(link.href)} className={item}>
-              {link.href === "/#year" ? (
+              {link.href === "/programme-2026" ? (
                 <span>
                   2026<span className="max-[58.5rem]:sr-only"> programme</span>
                 </span>
