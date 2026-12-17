@@ -3,7 +3,7 @@ import { plural } from "@/lib/format";
 import { site } from "@/models/site.model";
 import { ButtonLink } from "@/views/components/Button";
 import { Headline } from "@/views/components/Headline";
-import { TeamPanels } from "@/views/components/TeamPanels";
+import { TeamDeck } from "@/views/components/TeamDeck";
 
 type Instructor = ReturnType<typeof PageController.instructors>[number];
 
@@ -20,15 +20,13 @@ export function InstructorsView({ instructors }: { instructors: Instructor[] }) 
   return (
     <>
       <section className="p-2 md:p-2.5">
-        <div className="rounded-[1.75rem] bg-[linear-gradient(160deg,#ffd9cc,#ffeee4_45%,#e6dfff)] pb-3 lg:pb-12">
-          <div className="shell-framed pb-8 pt-28 lg:flex lg:items-end lg:justify-between lg:gap-10 lg:pb-10 lg:pt-36">
-            <Headline as="h1" size="hero" className="lg:max-w-[60%]">
-              Instructors
-            </Headline>
-            <p className="mt-3 text-left text-xl leading-snug lg:mb-2 lg:text-2xl">The five people behind the courses</p>
-          </div>
-          <div className="px-3 sm:px-[calc(var(--side)-0.625rem)]">
-            <TeamPanels team={instructors.map((person) => ({ name: person.name, role: person.role, bio: person.bio, photo: person.photo, links: linksFor(person) }))} />
+        <div className="flex min-h-[min(50rem,calc(100svh-1.25rem))] flex-col justify-center overflow-hidden rounded-[1.75rem] bg-[linear-gradient(115deg,#fff0c2,#ffe1ea_55%,#d9e2ff)] pb-10 pt-28">
+          <div className="shell-framed">
+            <TeamDeck team={instructors.map((person) => ({ name: person.name, role: person.role, bio: person.bio, photo: person.photo, links: linksFor(person) }))}>
+              <Headline as="h1" size="page" className="max-lg:text-center">
+                Instructors
+              </Headline>
+            </TeamDeck>
           </div>
         </div>
       </section>

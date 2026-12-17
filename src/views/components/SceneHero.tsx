@@ -18,7 +18,7 @@ export function SceneHero({ title, lead, picture, colour, children }: { title: s
           <Headline as="h1" size="hero" className="lg:max-w-[37%]">
             {title}
           </Headline>
-          <p className="mt-4 max-w-[30ch] text-left text-xl leading-snug lg:max-w-[min(26ch,36%)] xl:text-2xl xl:leading-snug">{lead}</p>
+          <p className="mt-4 max-w-[30ch] hyphens-none text-left text-xl leading-snug lg:max-w-[min(26ch,36%)] xl:text-2xl xl:leading-snug">{lead}</p>
           {children && <div className="mt-7 max-w-[30rem] lg:max-w-[37%]">{children}</div>}
         </div>
         <div className="relative aspect-[5/4] sm:aspect-[2/1] lg:hidden">

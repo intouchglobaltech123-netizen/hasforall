@@ -1,3 +1,4 @@
+import { AboutModel } from "@/models/about.model";
 import { BundleModel } from "@/models/bundle.model";
 import { CourseModel } from "@/models/course.model";
 import { EnquiryModel } from "@/models/enquiry.model";
@@ -7,7 +8,7 @@ import { PolicyModel } from "@/models/policy.model";
 import { ProductModel } from "@/models/product.model";
 import { ReviewModel } from "@/models/review.model";
 import { ServiceModel } from "@/models/service.model";
-import { academyFigures, galleryPhotos, trainingMethods } from "@/models/site.model";
+import { academyFigures, galleryPhotos } from "@/models/site.model";
 
 export const PageController = {
   bundles: () =>
@@ -23,8 +24,10 @@ export const PageController = {
     })),
 
   about: () => ({
-    trainingMethods,
-    figures: [...academyFigures, [String(CourseModel.count()), "online courses"] as const],
+    figures: [[AboutModel.founded, "the year we began"], ...academyFigures.slice(0, 2), [String(CourseModel.count()), "online courses"]] as const,
+    story: AboutModel.story(),
+    signs: AboutModel.signs(),
+    reasons: AboutModel.reasons(),
     photos: galleryPhotos,
   }),
 

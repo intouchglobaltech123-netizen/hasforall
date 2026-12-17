@@ -40,12 +40,3 @@ const galleryImage = (file: string) =>
   `https://www.hasforall.com/assets/frontend/default-new/image/gallery/${file}.png`;
 /** Photos on the live site. */
 export const galleryPhotos = ["abhas1", "bhas2", "bhas3", "bhas4", "bhas5", "bhas6"].map(galleryImage);
-
-export const trainingMethods = [
-  "Group and individual activities",
-  "Games and role plays",
-  "Whole brain techniques",
-  "Case studies",
-  "Adult learning principles",
-  "Introspection",
-];

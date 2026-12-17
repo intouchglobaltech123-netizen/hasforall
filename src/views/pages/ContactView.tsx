@@ -15,7 +15,7 @@ export function ContactView({ canDeliver, startingMessage }: ReturnType<typeof P
   ] as const;
   return (
     <section className="p-2 pb-12 md:p-2.5 md:pb-16">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-[#c6f8e4]">
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-[#fdd7c0]">
         <Image src="/scenes/contact.webp" alt="" fill priority sizes="100vw" className="object-cover object-[0%_100%] max-lg:hidden" />
         <div className="relative grid gap-8 px-2 pb-2 pt-28 sm:px-[calc(var(--side)-0.625rem)] lg:min-h-[min(54rem,calc(100svh-1.25rem))] lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:pb-12 lg:pt-32 xl:grid-cols-[1fr_minmax(0,34rem)]">
           <div className="max-sm:px-3">
