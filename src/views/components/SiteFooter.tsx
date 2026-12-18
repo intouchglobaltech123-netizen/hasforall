@@ -36,8 +36,8 @@ export function SiteFooter() {
     <footer className="on-dark mx-2.5 mb-2.5 mt-auto rounded-[1.75rem] bg-ink text-[0.875rem] leading-snug 2xl:text-[0.9375rem] text-white/80">
       <div className="shell-framed grid gap-x-10 gap-y-3.5 py-5 md:grid-cols-[1fr_auto] md:items-center xl:grid-cols-[auto_1fr_auto] xl:py-6">
         <div>
-          <HomeLink aria-label="HASforall home" className="inline-block rounded-2xl bg-white px-3 py-1.5">
-            <Logo />
+          <HomeLink aria-label="HASforall home" className="inline-block rounded-[1.25rem] bg-white px-4 py-2">
+            <Logo className="h-12" />
           </HomeLink>
           <p className="mt-2 max-w-[24ch] text-left max-sm:hidden">Happiness and Success Academy, Puducherry</p>
         </div>

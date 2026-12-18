@@ -107,7 +107,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
     "flex h-9 items-center whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium min-[50rem]:px-2 min-[58.5rem]:px-2.5 min-[58.5rem]:text-[0.875rem] min-[84rem]:px-3 min-[84rem]:text-[0.9375rem] transition-colors hover:bg-ink/[0.06] data-on:bg-blue data-on:text-white";
 
   return (
-    <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3.5 md:px-5 md:pt-5 lg:px-7 min-[80rem]:px-[var(--side)]">
+    <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 md:px-5 md:pt-4 lg:px-7 min-[80rem]:px-[var(--side)]">
       <a
         href="#main"
         className="pointer-events-auto sr-only rounded-full focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-50 focus:bg-sun focus:px-5 focus:py-2"
@@ -117,8 +117,8 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
 
       {/* Three floating pieces: the name, the menu, and the account links. */}
       <div className="relative z-10 flex items-center justify-between gap-3 nav:grid nav:max-lg:gap-1.5 nav:grid-cols-[1fr_auto_1fr]">
-        <HomeLink aria-label="HASforall home" onClick={close} className={`${pill} flex h-13 bg-white! px-3 nav:h-12 nav:max-lg:h-11 nav:max-lg:px-2.5 nav:justify-self-start`}>
-          <Logo className="h-[2.625rem] nav:h-10 nav:max-lg:h-9" />
+        <HomeLink aria-label="HASforall home" onClick={close} className="pointer-events-auto flex shrink-0 items-center rounded-[1.25rem] bg-white px-3.5 py-2 shadow-[0_16px_40px_-18px_rgb(14_27_54/0.45)] ring-1 ring-ink/5 nav:justify-self-start nav:max-lg:px-2.5 min-[90rem]:rounded-3xl min-[90rem]:px-4.5 min-[90rem]:py-2.5">
+          <Logo className="h-12 nav:max-lg:h-10 min-[90rem]:h-14" />
         </HomeLink>
 
         <nav aria-label="Main" className={`${pill} hidden h-12 px-1.5 max-lg:h-11 max-lg:px-1 nav:flex`}>
@@ -238,7 +238,7 @@ export function SiteHeader({ topics, courseCount }: LayoutData) {
         hidden={menu !== "mobile"}
         className="mobile-menu pointer-events-auto fixed inset-x-0 top-0 h-dvh flex-col bg-white not-[[hidden]]:flex nav:hidden!"
       >
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-20 md:px-10">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-24 md:px-10">
           <Link
             href="/courses#search"
             onClick={openSearch}

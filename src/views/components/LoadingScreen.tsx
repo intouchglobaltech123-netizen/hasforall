@@ -90,7 +90,7 @@ export function LoadingScreen() {
           </span>
         ))}
         <span className="mt-8">
-          <Logo className="h-14" />
+          <Logo className="h-20" />
         </span>
         <span className="mt-5 block h-1 w-40 overflow-hidden rounded-full bg-white">
           <span className="loading-bar block h-full rounded-full bg-blue" />
