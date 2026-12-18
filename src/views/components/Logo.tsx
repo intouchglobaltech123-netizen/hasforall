@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 /**
- * The academy's own logo, unchanged. `public/logo.svg` holds the file the owner sent
- * (186 by 63 pixels), so do not show it much wider than that. It needs a light background.
+ * The academy's own logo, unchanged. `public/logo.webp` is the picture the owner sent on
+ * 18 December 2026 with its white surround made clear. It needs a light background.
  */
 export function Logo({ className = "h-10" }: { className?: string }) {
-  return <Image src="/logo.svg" alt="" width={186} height={63} unoptimized loading="eager" className={`w-auto max-w-none ${className}`} />;
+  return <Image src="/logo.webp" alt="" width={1006} height={336} unoptimized loading="eager" className={`w-auto max-w-none ${className}`} />;
 }
